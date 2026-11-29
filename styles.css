@@ -155,10 +155,10 @@ nav.chips .chip.active { background: var(--accent); color: var(--cta-ink); borde
 .stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
 .stat {
   background: #fff; border: 1px solid var(--line); border-radius: 13px;
-  padding: 11px 10px; text-align: left; min-width: 0; overflow: hidden;
+  padding: 11px 10px; text-align: left; min-width: 0; overflow: hidden; container-type: inline-size;
 }
-.stat .sv { display: block; font-size: 15px; font-weight: 800; letter-spacing: -.4px; color: var(--ink); line-height: 1.1;
-  overflow-wrap: anywhere; }
+.stat .sv { display: block; font-size: clamp(11px, 15.5cqi, 16px); font-weight: 800; letter-spacing: -.4px; color: var(--ink);
+  line-height: 1.1; white-space: nowrap; }
 .stat .sl { display: block; font-size: 10px; color: var(--muted); margin-top: 5px; line-height: 1.3; font-weight: 600; }
 
 /* ─────────────────────────────────────────────────────────────────────
