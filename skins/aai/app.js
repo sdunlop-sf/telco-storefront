@@ -174,9 +174,11 @@
   function isBrandItem(item) {
     const oid = pick(item, "OfferId__c", "offerId");
     if (oid && AAI_OFFER_IDS.has(String(oid).substring(0, 15))) return true;
-    const txt = (pick(item, "TreatmentOutput__c", "treatmentOutput") || "") + " " +
+    const txt = ((pick(item, "TreatmentOutput__c", "treatmentOutput") || "") + " " +
                 (pick(item, "OfferHeading__c", "offerHeading") || "") + " " +
-                (pick(item, "OfferBody__c", "offerBody") || "");
+                (pick(item, "OfferBody__c", "offerBody") || ""))
+                .replace(/https?:\/\/[^\s"'<>)]+/g, " ");   // ignore URLs (AAI images are hosted on the telco-storefront site)
+    if (/AA Insurance|aainsurance/i.test(txt) || codeOf(item)) return true;
     if (OTHER_BRANDS.test(txt)) return false;           // leftover Westpac / NRMA / telco serve
     return !!codeOf(item) || /aa insurance|aainsurance/i.test(txt);
   }
