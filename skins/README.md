@@ -9,6 +9,7 @@ four files. Logos and icons for every skin live side by side in `assets/`.
 | Westpac B2C (current live root) | `skins/westpac/` | Hannah, Daniel, Anita |
 | AA Insurance (NZ) | `skins/aai/` | Mia Tane, Robyn Hale, Wiremu Parata |
 | NRMA | `skins/nrma/` | NRMA members |
+| Medibank (health) | `skins/medibank/` | Sarah, Stuart |
 
 ## Swap the root to a skin
 
