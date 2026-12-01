@@ -25,69 +25,49 @@
   // knowledge — the decision for each is served live by SP. Swapping personas
   // per demo is a config concern, not a code concern; kept here for the demo
   // switcher convenience only.
-  // Westpac re-skin: the "account" is a B2C banking profile — balances,
-  // products and recent activity the engine reads to decide the next best
-  // step. Contact Ids are the 4b personas the decisions are fired against.
+  // Medibank re-skin: the "account" is now a MEMBER PROFILE at Medibank — the
+  // health covers held (hospital / extras / combined) plus the life-stage signals
+  // the engine reads to decide the next best interaction. Each item is a cover
+  // line.
   const PERSONAS = [
-    { id: "003Kh00001uijWCIAY", name: "Hannah Nguyen", tag: "Established · home loan roll-off in 45 days",
+    { id: "003Kh00001uijWCIAY", name: "Sarah Mitchell", tag: "Combined member · extras under-used",
       account: {
-        since: "Westpac customer since 2012", tier: "Everyday + Home loan",
-        stats: [
-          { value: "&#36;4,280", label: "Everyday account" },
-          { value: "&#36;18,940", label: "Savings" },
-          { value: "45 days", label: "Fixed rate rolls off" }
-        ],
+        since: "Medibank member since 2019", tier: "Combined Hospital & Extras",
         policies: [
-          { kind: "Home loan", label: "Fixed rate · owner occupier", ref: "Rolls to variable soon",
-            premium: "Fixed term ending", status: "Review suggested" },
-          { kind: "Everyday account", label: "Westpac Choice", ref: "BSB 032-000",
-            premium: "Salary paid in", status: "On track" }
-        ],
-        activity: [
-          { what: "Salary credit", when: "Today", amt: "+ &#36;3,912.40" },
-          { what: "Called us · asked about rates", when: "Yesterday", amt: "Contact centre" },
-          { what: "Woolworths Metro", when: "Yesterday", amt: "&#8211; &#36;46.20" },
-          { what: "Home loan repayment", when: "1 Nov", amt: "&#8211; &#36;2,604.00" }
+          { kind: "Hospital", label: "Silver Hospital · NSW", ref: "Medibank",
+            premium: "$198 / mth", status: "Active" },
+          { kind: "Extras", label: "Top Extras", ref: "Dental · optical · physio",
+            premium: "$620 unclaimed", status: "Limits reset soon" }
         ]
       } },
-    { id: "003Kh00001uijWDIAY", name: "Daniel Chen", tag: "New customer · joined 3 days ago",
+    { id: "003Kh00001uijWDIAY", name: "Daniel Okafor", tag: "Renewal approaching",
       account: {
-        since: "Welcome to Westpac · joined 3 days ago", tier: "New customer",
-        stats: [
-          { value: "&#36;1,150", label: "Everyday account" },
-          { value: "&#36;0", label: "Savings" },
-          { value: "Day 3", label: "Of your first 30" }
-        ],
+        since: "Medibank member since 2020", tier: "Combined Hospital & Extras",
         policies: [
-          { kind: "Everyday", label: "Everyday account", ref: "Opened 3 days ago",
-            premium: "Card on its way", status: "Set-up 2 of 4" },
-          { kind: "Digital", label: "Digital wallet", ref: "Not set up yet",
-            premium: "Pay with your phone", status: "Set up now" }
-        ],
-        activity: [
-          { what: "First deposit", when: "3 days ago", amt: "+ &#36;1,200.00" },
-          { what: "App installed", when: "3 days ago", amt: "Welcome" },
-          { what: "Coffee Supreme", when: "Today", amt: "&#8211; &#36;5.80" }
+          { kind: "Hospital", label: "Bronze Hospital · VIC", ref: "Medibank",
+            renewsInDays: 3, premium: "Renews in 3 days", status: "Due to renew" },
+          { kind: "Extras", label: "Mid Extras", ref: "Dental · optical",
+            premium: "Renews in 3 days", status: "Due to renew" }
         ]
       } },
-    { id: "003Kh00001uijWFIAY", name: "Anita Kapoor", tag: "Financial hardship arrangement in place",
+    { id: "003Kh00001uijWEIAY", name: "Priya Sharma", tag: "Lapsed cover",
       account: {
-        since: "Westpac customer since 2018", tier: "Support arrangement",
-        stats: [
-          { value: "&#36;312", label: "Everyday account" },
-          { value: "Paused", label: "Card repayments" },
-          { value: "In place", label: "Hardship arrangement" }
-        ],
+        since: "Medibank member since 2016", tier: "Former member",
         policies: [
-          { kind: "Support", label: "Hardship arrangement", ref: "Reviewed with our team",
-            premium: "Repayments adjusted", status: "In place" },
-          { kind: "Credit card", label: "Low rate card", ref: "Card ending 9021",
-            premium: "Repayments paused", status: "Review due" }
-        ],
-        activity: [
-          { what: "Hardship arrangement confirmed", when: "Last week", amt: "Support team" },
-          { what: "Pharmacy", when: "Today", amt: "&#8211; &#36;18.40" },
-          { what: "Rent", when: "1 Nov", amt: "&#8211; &#36;520.00" }
+          { kind: "Combined", label: "Hospital & Extras · QLD", ref: "Medibank",
+            renewsInDays: 2, premium: "Lapsed 4 weeks ago", status: "Lapsed" }
+        ]
+      } },
+    { id: "003Kh00001uijWFIAY", name: "Tom Bennett", tag: "Hospital-only · extras-ready",
+      account: {
+        since: "Medibank member since 2014", tier: "Hospital-only member",
+        policies: [
+          { kind: "Hospital", label: "Silver Plus Hospital", ref: "Medibank",
+            premium: "$176 / mth", status: "Active" },
+          { kind: "Extras", label: "Extras cover", ref: "Not held",
+            premium: "Not with Medibank", status: "Extras opportunity" },
+          { kind: "Bundle", label: "Package discount", ref: "Not applied",
+            premium: "Combine to save", status: "Available" }
         ]
       } }
   ];
@@ -108,84 +88,77 @@
   // hero every visitor sees, no account chrome. Picking a customer swaps this
   // for the DH-arbitrated, SP-served personal offer (the inbound-parity beat).
   const GENERIC_OFFER = {
-    eyebrow: "Westpac",
-    heading: "Your money, your next step.",
-    body: "Everyday banking, savings, cards and home loans in one app. <strong>Sign in</strong> and your next best step re-shapes to you.",
-    cta: "Explore Westpac",
+    eyebrow: "Medibank",
+    heading: "Cover for a healthier you.",
+    body: "Hospital, extras and combined health cover built around your life — <strong>sign in</strong> and your next best move re-shapes to you.",
+    cta: "Get a quote",
     url: "#",
-    img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1000&q=80&auto=format&fit=crop"
+    img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1000&q=80&auto=format&fit=crop"
   };
 
-  // Local creative per Westpac offer code (WB_*). Generic copy, no rates —
-  // used for the per-persona fallback and to fill an image if a live serve
-  // carries none. A live SP decision ALWAYS overrides the fallback.
-  const OFFER_CREATIVE = {
-    WB_ONBOARD1: { eyebrow: "Welcome to Westpac", heading: "Let's get your app set up the way you like it",
-      body: "Turn on <strong>real-time alerts</strong> and add your card to your <strong>digital wallet</strong> so you can pay with your phone from today.",
-      cta: "Finish set-up", img: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1000&q=80&auto=format&fit=crop" },
-    WB_ONBOARD2: { eyebrow: "Welcome to Westpac", heading: "Start a savings goal in a minute",
-      body: "Pick something you're saving for and we'll help you <strong>track it from your home screen</strong>. You can change it any time.",
-      cta: "Set a goal", img: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1000&q=80&auto=format&fit=crop" },
-    WB_CARD: { eyebrow: "Picked for you", heading: "A credit card that fits how you spend",
-      body: "Compare our <strong>low-rate and rewards cards</strong> and see which one suits your everyday spending. Apply in the app in a few minutes.",
-      cta: "Compare cards", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000&q=80&auto=format&fit=crop" },
-    WB_SAVER: { eyebrow: "Picked for you", heading: "Give your savings a boost",
-      body: "Move some of today's balance into a <strong>bonus savings account</strong> and earn more when you grow it each month.",
-      cta: "Open a savings account", img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1000&q=80&auto=format&fit=crop" },
-    WB_REPRICE: { eyebrow: "Your fixed rate ends soon", heading: "Let's look at your home loan options together",
-      body: "Your fixed term is ending. A home loan specialist can <strong>review your options before it rolls to variable</strong> — book a time that suits you.",
-      cta: "Book a review", img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1000&q=80&auto=format&fit=crop" },
-    WB_HARDSHIP_HELP: { eyebrow: "We're here to help", heading: "Your support arrangement, and what happens next",
-      body: "Your arrangement is in place. See <strong>your next steps</strong>, check in with our support team, or find free financial counselling.",
-      cta: "See my next steps", img: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1000&q=80&auto=format&fit=crop" }
+  // Per-persona local offer shown in the logged-in hero when the live SP serve
+  // has not resolved yet (fresh identity, item graph mid-refresh, propagation
+  // lag). Mirrors each persona's lead decision so the logged-in page is always a
+  // complete Medibank mock-up. A live SP decision ALWAYS overrides this — the
+  // fallback only fills the gap so the hero never shows an empty "no-decision"
+  // state in front of a member. Keyed by Contact Id.
+  const FALLBACK_OFFER = {
+    // Per-persona Medibank recommendation, rendered locally (HERO_SOURCE
+    // "fallback") so the hero is guaranteed-clean and matches the email creative.
+    // (SP's live serve reads from a stale DC item-graph snapshot; until that is
+    // refreshed we render the correct creative here rather than serve a ghost.)
+    "003Kh00001uijWCIAY": { // Sarah — neutral opener (no offer) so Beat 1's live flip to MB_ENGAGE1 is visible
+      eyebrow: "Welcome back, Sarah",
+      heading: "Your cover, all in one place",
+      body: "Your <strong>Silver Hospital</strong> and <strong>Top Extras</strong> cover are active. Claims, limits and your Live Better rewards are all here when you need them.",
+      cta: "View my cover", url: "#",
+      img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1000&q=80&auto=format&fit=crop" },
+    "003Kh00001uijWDIAY": { // Daniel — Retention / Stay Covered (MB_RETURN1)
+      eyebrow: "A note from your Medibank team",
+      heading: "Let's keep you covered, Daniel",
+      body: "Your cover is coming up for renewal and we don't want you left without it. <strong>Renew in a couple of minutes</strong> so there's no gap in your cover and no waiting periods to serve again.",
+      cta: "Renew my cover", url: "#",
+      img: "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1000&q=80&auto=format&fit=crop" },
+    "003Kh00001uijWEIAY": { // Priya — Retention / win-back (MB_RETURN1 / composition persona)
+      eyebrow: "A note from your Medibank team",
+      heading: "Let's get you covered again, Priya",
+      body: "It's been a few weeks since your cover lapsed. No pressure — just a <strong>fresh start</strong> whenever you're ready, so your health is looked after again.",
+      cta: "Reactivate my cover", url: "#",
+      img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1000&q=80&auto=format&fit=crop" },
+    "003Kh00001uijWFIAY": { // Tom — Upgrade / Add Extras (MB_UPGRADE1)
+      eyebrow: "Recommended for you",
+      heading: "Add extras and get more from your cover",
+      body: "You're already with us for hospital. Add extras and you're covered for the everyday things that add up — <strong>dental, optical, physio and more</strong> — all on the one membership.",
+      cta: "See my extras options", url: "#",
+      img: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1000&q=80&auto=format&fit=crop" }
   };
 
-  // Per-persona local offer shown when the live serve has not resolved yet
-  // (fresh identity, item graph mid-refresh). Keyed by Contact Id -> offer code.
-  const FALLBACK_CODE = {
-    "003Kh00001uijWCIAY": "WB_REPRICE",       // Hannah — fixed-rate roll-off
-    "003Kh00001uijWDIAY": "WB_ONBOARD1",      // Daniel — new customer onboarding
-    "003Kh00001uijWFIAY": "WB_HARDSHIP_HELP"  // Anita — hardship: support only
-  };
-  const FALLBACK_OFFER = {};
-  Object.keys(FALLBACK_CODE).forEach(id => {
-    const c = OFFER_CREATIVE[FALLBACK_CODE[id]];
-    if (c) FALLBACK_OFFER[id] = Object.assign({ url: "#", code: FALLBACK_CODE[id] }, c);
-  });
-
-  // Accept a live SP decision only when it serves a Westpac offer, so a stale
-  // serve from a previous demo vertical (NRMA, telco, insurer) is ignored and
-  // the local offer shows instead. Offer Ids churn on every rebuild, so we key
-  // on the WB_ offer code or the Westpac brand token in the hydrated treatment.
-  const WESTPAC_OFFER_IDS = new Set([]);   // optional exact 15-char Id guard
-  const OTHER_BRANDS = /\b(nrma|my nrma|suncorp|medibank|bupa|telco|ampol|chargefox)\b/i;
-  function codeOf(item) {
-    const txt = [pick(item, "OfferTreatmentCode__c"), pick(item, "OfferCode__c", "offerCode"),
-                 pick(item, "Id__c"), pick(item, "TreatmentOutput__c", "treatmentOutput")].join(" ");
-    const m = /\bWB_[A-Z0-9_]+/.exec(txt);
-    return m ? m[0].replace(/_(EMAIL|SMS|PUSH|WEB)$/, "") : null;
-  }
-  function isWestpacItem(item) {
+  // Accept a live SP decision only when it serves a known Medibank offer, so a
+  // stale non-Medibank serve is ignored and the local offer shows instead.
+  // Offer Ids are regenerated on every rebuild, so acceptance keys on the MEDIBANK
+  // BRAND TOKEN carried in the hydrated treatment (the card chip / footer / SMS
+  // all say "Medibank" / medibank.com.au). Core MB_ offers only — A2A offers
+  // (OFFMEDIBANK*) never serve here. Add 15-char Id prefixes to MEDIBANK_OFFER_IDS
+  // after a build if you want an exact-Id guard as well.
+  const MEDIBANK_OFFER_IDS = new Set([]);
+  const OTHER_BRANDS = /\b(westpac|nrma|my nrma|suncorp|aa insurance|aainsurance|bupa|telco|ampol|chargefox)\b/i;
+  function isMedibankItem(item) {
     const oid = pick(item, "OfferId__c", "offerId");
-    if (oid && WESTPAC_OFFER_IDS.has(String(oid).substring(0, 15))) return true;
-    const txt = (pick(item, "TreatmentOutput__c", "treatmentOutput") || "") + " " +
-                (pick(item, "OfferHeading__c", "offerHeading") || "") + " " +
-                (pick(item, "OfferBody__c", "offerBody") || "");
-    if (OTHER_BRANDS.test(txt)) return false;           // leftover NRMA / telco / insurer serve
-    return !!codeOf(item) || /westpac/i.test(txt);
+    if (oid && MEDIBANK_OFFER_IDS.has(String(oid).substring(0, 15))) return true;
+    // Medibank offer code in the treatment name (e.g. "MB_ENGAGE1 web").
+    if (/\bMB_[A-Z0-9]+/.test(pick(item, "Name__c", "name") || "")) return true;
+    // Brand-token discriminator (works regardless of offer-Id churn). URLs are
+    // stripped first: hosted images live on the telco-storefront site, which
+    // would otherwise trip the "telco" guard below.
+    const txt = ((pick(item, "TreatmentOutput__c", "treatmentOutput") || "") + " " +
+                 (pick(item, "OfferHeading__c", "offerHeading") || "") + " " +
+                 (pick(item, "OfferBody__c", "offerBody") || ""))
+                .replace(/https?:\/\/[^\s"'<>)]+/g, " ");
+    if (/medibank/i.test(txt)) return true;          // Medibank markers first
+    if (OTHER_BRANDS.test(txt)) return false;        // leftover Westpac / AAI / NRMA / telco serve
+    return false;
   }
 
-  const CAT_LABEL = {
-    CAT_SAVINGS: "Savings", CAT_CARDS: "Credit cards", CAT_HOMELOANS: "Home loans",
-    CAT_INSURANCE: "Insurance", CAT_HELP: "Support"
-  };
-
-  let state = { individualId: "", lastCategory: null, lastDecision: null };
-  let pollTimer = null;
-
-  /* ---------- response mapping (vertical-agnostic) ---------- */
-  // Pull the first non-empty value across possible field-name casings the SDK
-  // might hand back (DMO __c names, camelCase, or plain).
   function pick(item, ...names) {
     for (const n of names) {
       if (item && item[n] != null && item[n] !== "") return item[n];
@@ -217,11 +190,9 @@
     const body    = pick(item, "OfferBody__c", "offerBody", "body") || "";
     const cta     = pick(item, "CallToActionText__c", "callToActionText", "cta") || "Learn more";
     const url     = pick(item, "CallToActionUrl__c", "callToActionUrl") || "#";
-    const liveCode = codeOf(item);
     const img     = pick(item, "ImageUrl__c", "imageUrl")
-                    || imageFromTreatment(pick(item, "TreatmentOutput__c", "treatmentOutput"))
-                    || (liveCode && OFFER_CREATIVE[liveCode] && OFFER_CREATIVE[liveCode].img);
-    const code    = liveCode || pick(item, "OfferId__c", "OfferTreatmentCode__c", "Id__c") || "—";
+                    || imageFromTreatment(pick(item, "TreatmentOutput__c", "treatmentOutput"));
+    const code    = pick(item, "OfferId__c", "OfferTreatmentCode__c", "Id__c") || "—";
 
     setEyebrow("Recommended for you"); // personalised again (generic reset)
     document.getElementById("offer-heading").textContent = heading;
@@ -249,33 +220,19 @@
       JSON.stringify(state.lastDecision, null, 2);
   }
 
-  // Populate the logged-in Westpac customer summary from the selected persona.
+  // Populate the logged-in "Medibank" member summary from the selected persona.
   // Demo dressing only — this is NOT SP/decision data; it just makes the offer
   // land inside a believable account context. Hidden when anonymous.
   function renderAccount(persona) {
     const panel = document.getElementById("account-summary");
     if (!panel) return;
     const a = persona && persona.account;
-    if (!a) { panel.hidden = true; const act = document.getElementById("acct-activity"); if (act) act.hidden = true; return; }
+    if (!a) { panel.hidden = true; return; }
 
     document.getElementById("acct-avatar").textContent = (persona.name || "s").trim()[0];
     document.getElementById("acct-name").textContent = (persona.name || "").split(" ")[0];
     document.getElementById("acct-since").textContent = a.since || "Welcome back";
-    document.getElementById("acct-tier").textContent = a.tier || "Westpac customer";
-
-    // Signature stats row (points / standing / renewal) — mirrors the canonical
-    // story. Demo dressing; hidden if a persona defines no stats.
-    const statsEl = document.getElementById("acct-stats");
-    if (statsEl) {
-      statsEl.innerHTML = "";
-      (a.stats || []).forEach(s => {
-        const el = document.createElement("div");
-        el.className = "stat";
-        el.innerHTML = `<span class="sv">${s.value}</span><span class="sl">${s.label}</span>`;
-        statsEl.appendChild(el);
-      });
-      statsEl.style.display = (a.stats && a.stats.length) ? "" : "none";
-    }
+    document.getElementById("acct-tier").textContent = a.tier || "Medibank member";
 
     // Render one card per care item. An item due soon ("due" / "overdue" /
     // "review" or within 7 days) is flagged so the care-continuity beat lands
@@ -298,27 +255,13 @@
       grid.appendChild(el);
     });
 
-    // Recent activity list (demo dressing).
-    const act = document.getElementById("acct-activity");
-    const rows = document.getElementById("activity-rows");
-    if (act && rows) {
-      rows.innerHTML = "";
-      (a.activity || []).forEach(r => {
-        const el = document.createElement("div");
-        el.className = "arow";
-        el.innerHTML = `<div><b>${r.what}</b><span class="awhen">${r.when}</span></div><span class="aamt${/^\+/.test(r.amt) ? " in" : ""}">${r.amt}</span>`;
-        rows.appendChild(el);
-      });
-      act.hidden = !(a.activity && a.activity.length);
-    }
-
     panel.hidden = false;
   }
 
   function renderEmpty(source) {
-    document.getElementById("offer-heading").textContent = "Loading your next step…";
+    document.getElementById("offer-heading").textContent = "Loading your offer…";
     document.getElementById("offer-body").textContent =
-      "Fetching the next step decided for your account.";
+      "Fetching the offer Decisioning has decided for your account.";
     const ctaEl = document.getElementById("offer-cta");
     ctaEl.textContent = "—"; ctaEl.setAttribute("href", "#");
     document.getElementById("offer-code").textContent = "—";
@@ -352,7 +295,7 @@
     document.getElementById("offer-body").innerHTML = f.body;
     const ctaEl = document.getElementById("offer-cta");
     ctaEl.textContent = f.cta; ctaEl.setAttribute("href", f.url);
-    document.getElementById("offer-code").textContent = f.code || "home";
+    document.getElementById("offer-code").textContent = "home";
     document.getElementById("offer-source").textContent = source || "home offer · awaiting live decision";
 
     const art = document.getElementById("offer-art");
@@ -369,9 +312,9 @@
     return true;
   }
 
-  // Render the generic, un-personalised Westpac hero for an anonymous visitor.
+  // Render the generic, un-personalised Medibank hero for an anonymous visitor.
   // Paints the native hero fields directly (synthetic content, not an SP call),
-  // hides the member account chrome, and restores the native hero if a
+  // hides the Medibank account chrome, and restores the native hero if a
   // drop-in treatment card was previously injected (persona -> anonymous).
   function renderGeneric() {
     renderAccount(null); // no account chrome when anonymous
@@ -463,7 +406,7 @@
     if (!id) return renderGeneric(); // anonymous visitor -> un-personalised brand hero
 
     // Mock-up mode: skip SP entirely and render the local home offer. The
-    // logged-in page is a complete Westpac visual with no Data Cloud dependency.
+    // logged-in page is a complete Medibank visual with no Data Cloud dependency.
     if ((cfg.HERO_SOURCE || "live") === "fallback") {
       if (renderFallback(id, "home offer · local mock-up")) return;
     }
@@ -491,10 +434,10 @@
       .then((r) => r.json())
       .then((resp) => {
         const item = firstItem(resp);
-        // In "auto" only accept a live decision that serves a known Westpac offer;
+        // In "auto" only accept a live decision that serves a known Medibank offer;
         // otherwise fall through to the local home offer (ignores stale serves).
         const accept = item && (item.TreatmentOutput__c || item.OfferHeading__c || item.personalizationContentId)
-          && ((cfg.HERO_SOURCE || "live") !== "auto" || isWestpacItem(item));
+          && ((cfg.HERO_SOURCE || "live") !== "auto" || isMedibankItem(item));
         if (accept) {
           const prevOffer = state.lastDecision && state.lastDecision.offerId;
           const newOffer  = pick(item, "OfferId__c", "OfferTreatmentCode__c", "Id__c");
@@ -542,7 +485,7 @@
     const sec = document.getElementById("foryou");
     if (!sec) return;
     sec.style.transition = "box-shadow .25s ease";
-    sec.style.boxShadow = "0 0 0 3px rgba(218,23,16,.85)";
+    sec.style.boxShadow = "0 0 0 3px rgba(214,0,28,.9)";
     setTimeout(() => { sec.style.boxShadow = "none"; }, 900);
   }
 
@@ -615,7 +558,7 @@
       state.individualId = sel.value;
       state.lastCategory = null;
       highlight(null);
-      renderAccount(PERSONAS.find(p => p.id === sel.value)); // log in / out of the Westpac app
+      renderAccount(PERSONAS.find(p => p.id === sel.value)); // log in / out of Medibank
       setIdentity(state.individualId);
       requestDecision(); // fresh arrival = serve the DH decision for this person
       startPolling();    // watch for live re-decisions on this identity
@@ -673,9 +616,9 @@
   // Which identity the storefront opens on (the parity beat starts logged in).
   //   ?who=<first name | contact id>  -> that persona
   //   ?who=anon | anonymous           -> anonymous / generic (no login)
-  //   (no param)                      -> Hannah (established customer) by default
+  //   (no param)                      -> Sarah (homeowner) by default
   // On refresh the same identity is kept, so "fire decisions -> refresh" shows
-  // the newly-served offer against a stable logged-in member.
+  // the newly-served offer against a stable logged-in customer.
   function resolveOpeningPersona() {
     const who = (new URLSearchParams(location.search).get("who") || "").trim().toLowerCase();
     if (who === "anon" || who === "anonymous") return null;
@@ -686,7 +629,7 @@
         p.name.toLowerCase().includes(who));
       if (m) return m;
     }
-    return PERSONAS.find(p => p.name.toLowerCase().startsWith("sarah")) || PERSONAS[0] || null;
+    return PERSONAS.find(p => p.name.toLowerCase().startsWith("hannah")) || PERSONAS[0] || null;
   }
 
   /* ---------- boot ---------- */
@@ -701,8 +644,8 @@
       renderItem(MOCK_ITEM, "MOCK · local sample");
     } else {
       pill.textContent = "LIVE · Salesforce Personalization"; pill.className = "pill live";
-      // Open LOGGED IN (default: Hannah) so the parity beat starts in a real
-      // Westpac customer account and the served offer updates on refresh as
+      // Open LOGGED IN (default: Sarah) so the parity beat starts in a real
+      // Medibank member account and the served offer updates on refresh as
       // decisions fire. ?who=anon opens anonymous/generic instead.
       const opening = resolveOpeningPersona();
       if (opening) {

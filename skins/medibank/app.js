@@ -30,7 +30,7 @@
   // the engine reads to decide the next best interaction. Each item is a cover
   // line.
   const PERSONAS = [
-    { id: "003Kh00001uijWCIAY", name: "Hannah Nguyen", tag: "Combined member · extras under-used",
+    { id: "003Kh00001uijWCIAY", name: "Sarah Mitchell", tag: "Combined member · extras under-used",
       account: {
         since: "Medibank member since 2019", tier: "Combined Hospital & Extras",
         policies: [
@@ -107,12 +107,12 @@
     // "fallback") so the hero is guaranteed-clean and matches the email creative.
     // (SP's live serve reads from a stale DC item-graph snapshot; until that is
     // refreshed we render the correct creative here rather than serve a ghost.)
-    "003Kh00001uijWCIAY": { // Sarah — Engagement / Extras Health Check (MB_ENGAGE1)
-      eyebrow: "Recommended for you",
-      heading: "Have you used your extras before they reset?",
-      body: "Your dental, optical and physio limits reset at the end of the year and unused benefits don't carry over. Our free <strong>Extras Health Check</strong> shows what you have left to claim so you get the full value of your cover. Book a time that suits you.",
-      cta: "Check my extras", url: "#",
-      img: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1000&q=80&auto=format&fit=crop" },
+    "003Kh00001uijWCIAY": { // Sarah — neutral opener (no offer) so Beat 1's live flip to MB_ENGAGE1 is visible
+      eyebrow: "Welcome back, Sarah",
+      heading: "Your cover, all in one place",
+      body: "Your <strong>Silver Hospital</strong> and <strong>Top Extras</strong> cover are active. Claims, limits and your Live Better rewards are all here when you need them.",
+      cta: "View my cover", url: "#",
+      img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1000&q=80&auto=format&fit=crop" },
     "003Kh00001uijWDIAY": { // Daniel — Retention / Stay Covered (MB_RETURN1)
       eyebrow: "A note from your Medibank team",
       heading: "Let's keep you covered, Daniel",
@@ -141,26 +141,24 @@
   // (OFFMEDIBANK*) never serve here. Add 15-char Id prefixes to MEDIBANK_OFFER_IDS
   // after a build if you want an exact-Id guard as well.
   const MEDIBANK_OFFER_IDS = new Set([]);
+  const OTHER_BRANDS = /\b(westpac|nrma|my nrma|suncorp|aa insurance|aainsurance|bupa|telco|ampol|chargefox)\b/i;
   function isMedibankItem(item) {
     const oid = pick(item, "OfferId__c", "offerId");
     if (oid && MEDIBANK_OFFER_IDS.has(String(oid).substring(0, 15))) return true;
-    // Brand-token discriminator (works regardless of offer-Id churn).
-    const txt = (pick(item, "TreatmentOutput__c", "treatmentOutput") || "") +
-                (pick(item, "OfferBody__c", "offerBody") || "");
-    return /medibank/i.test(txt);
+    // Medibank offer code in the treatment name (e.g. "MB_ENGAGE1 web").
+    if (/\bMB_[A-Z0-9]+/.test(pick(item, "Name__c", "name") || "")) return true;
+    // Brand-token discriminator (works regardless of offer-Id churn). URLs are
+    // stripped first: hosted images live on the telco-storefront site, which
+    // would otherwise trip the "telco" guard below.
+    const txt = ((pick(item, "TreatmentOutput__c", "treatmentOutput") || "") + " " +
+                 (pick(item, "OfferHeading__c", "offerHeading") || "") + " " +
+                 (pick(item, "OfferBody__c", "offerBody") || ""))
+                .replace(/https?:\/\/[^\s"'<>)]+/g, " ");
+    if (/medibank/i.test(txt)) return true;          // Medibank markers first
+    if (OTHER_BRANDS.test(txt)) return false;        // leftover Westpac / AAI / NRMA / telco serve
+    return false;
   }
 
-  const CAT_LABEL = {
-    CAT_HOSPITAL: "Hospital Cover", CAT_EXTRAS: "Extras Cover",
-    CAT_COMBINED: "Combined Cover", CAT_AMBULANCE: "Ambulance Cover", CAT_OVERSEAS: "Overseas Cover"
-  };
-
-  let state = { individualId: "", lastCategory: null, lastDecision: null };
-  let pollTimer = null;
-
-  /* ---------- response mapping (vertical-agnostic) ---------- */
-  // Pull the first non-empty value across possible field-name casings the SDK
-  // might hand back (DMO __c names, camelCase, or plain).
   function pick(item, ...names) {
     for (const n of names) {
       if (item && item[n] != null && item[n] !== "") return item[n];
