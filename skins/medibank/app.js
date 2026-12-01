@@ -159,6 +159,17 @@
     return false;
   }
 
+  const CAT_LABEL = {
+    CAT_HOSPITAL: "Hospital Cover", CAT_EXTRAS: "Extras Cover",
+    CAT_COMBINED: "Combined Cover", CAT_AMBULANCE: "Ambulance Cover", CAT_OVERSEAS: "Overseas Cover"
+  };
+
+  let state = { individualId: "", lastCategory: null, lastDecision: null };
+  let pollTimer = null;
+
+  /* ---------- response mapping (vertical-agnostic) ---------- */
+  // Pull the first non-empty value across possible field-name casings the SDK
+  // might hand back (DMO __c names, camelCase, or plain).
   function pick(item, ...names) {
     for (const n of names) {
       if (item && item[n] != null && item[n] !== "") return item[n];
@@ -629,7 +640,7 @@
         p.name.toLowerCase().includes(who));
       if (m) return m;
     }
-    return PERSONAS.find(p => p.name.toLowerCase().startsWith("hannah")) || PERSONAS[0] || null;
+    return PERSONAS.find(p => p.name.toLowerCase().startsWith("sarah")) || PERSONAS[0] || null;
   }
 
   /* ---------- boot ---------- */
