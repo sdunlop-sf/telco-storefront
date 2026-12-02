@@ -261,7 +261,11 @@ h3.section { font-size: 18px; font-weight: 800; letter-spacing: -.3px; margin: 0
 
 /* real phones — the mock phone fits the viewport width instead of overflowing it */
 @media (max-width: 480px) {
-  .stage { padding: 16px 8px 40px; }
-  .phone-shell { padding: 8px; border-radius: 40px; }
-  .phone-screen { height: auto; width: calc(100vw - 32px); border-radius: 32px; }
+  /* On a real phone the page IS the app: no mock device frame, full width, natural height. */
+  .stage { padding: 0 0 32px; gap: 20px; }
+  .phone { width: 100%; }
+  .phone-shell { width: 100%; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .phone-notch { display: none; }
+  .phone-screen { width: 100%; height: auto; aspect-ratio: auto; border-radius: 0; overflow: visible; }
+  .dock { padding: 0 12px; box-sizing: border-box; }
 }
