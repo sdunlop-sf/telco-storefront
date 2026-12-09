@@ -103,29 +103,57 @@
     "003Kh00001uijWCIAY": { // Sarah — neutral opener (no offer) so Beat 1's live flip to OP_ENGAGE1 is visible
       eyebrow: "For you",
       heading: "Your services, all in one place",
-      body: "Your <strong>$89 Phone Promo Plan</strong> and <strong>Home Fast nbn</strong> are connected and up to date. Your bill, usage and offers are all here when you need them.",
-      cta: "View my services", url: "#",
+      body: "Your plan, nbn, bill and offers, all up to date.",
+      cta: "View services", url: "#",
       img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1000&q=80&auto=format&fit=crop" },
     "003Kh00001uijWDIAY": { // Daniel — Loyalty offer (OP_RETURN1)
       eyebrow: "Loyalty offer",
       heading: "Get up to $30/month off SIM plans",
-      body: "For a whole year when you <strong>add a new service</strong> on an eligible SIM plan. Ends 13/1. Terms apply.",
+      body: "For a year when you <strong>add a new service</strong>. Ends 13/1.",
       cta: "Find out more", url: "#",
       img: "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=1000&q=80&auto=format&fit=crop" },
     "003Kh00001uijWEIAY": { // Priya — win-back (composition persona)
       eyebrow: "Welcome back offer",
       heading: "Come back to Optus, Priya",
-      body: "It's been a few weeks since you left. Bring your number back and <strong>your first month is on us</strong>, with no lock-in contract.",
+      body: "Bring your number back: <strong>first month on us</strong>, no lock-in.",
       cta: "See my offer", url: "#",
       img: "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=1000&q=80&auto=format&fit=crop" },
     "003Kh00001uijWFIAY": { // Tom — Upgrade / iPhone 18 Pro (OP_UPGRADE1)
       eyebrow: "Hot offer",
       heading: "Save $400 on iPhone 18 Pro and 18 Pro Max",
-      body: "When you stay on our <strong>$89 Phone Promo Plan</strong> for 36 months. Ends 17/2/27. Total plan fees $3,084 plus device cost. Terms apply.",
-      cta: "18 Pro", url: "#",
+      body: "On the <strong>$89 Phone Promo Plan</strong>, 36 months. Ends 17/2/27.",
+      cta: "Shop now", url: "#",
       img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=1000&q=80&auto=format&fit=crop" }
   };
 
+
+  // In-app copy: the treatment body is written for email, far too long for a tile. Same offer, tile-length words.
+  // Keyed by the OP_ offer code; anything else is cut to its first sentence.
+  const SHORT_COPY = {
+    OP_WELCOME:  { body: "Your plan, nbn, bill and offers, all up to date.", cta: "View services" },
+    OP_ENGAGE1:  { body: "A free 1-minute check, plus quick fixes for faster Wi-Fi.", cta: "Run speed check" },
+    OP_ENGAGE2:  { body: "We'll move your nbn and keep you on 5G while it switches.", cta: "Start my move" },
+    OP_RETURN1:  { body: "Up to $30/month off SIM plans for a year when you add a service.", cta: "See offer" },
+    OP_REFER1:   { body: "Refer a friend and you both get $50 off your bill.", cta: "Refer a friend" },
+    OP_UPGRADE1: { body: "On the $89 Phone Promo Plan, 36 months. Ends 17/2/27.", cta: "Shop now" },
+    OP_UPGRADE2: { body: "Biggest screen, longest battery. $89 Phone Promo Plan, 36 months.", cta: "Shop now" },
+    OP_XXMAS1:   { body: "Order by 20 Dec for delivery before Christmas.", cta: "Shop Watch" },
+    OP_XBUNDLE1: { body: "Watch, iPad and Home Internet on one bill.", cta: "See bundle" },
+    OP_XIPAD1:   { body: "Add an iPad to your plan, from $25/month.", cta: "Shop iPad" },
+    OP_XHOME1:   { body: "Fast home internet over 5G, set up in minutes.", cta: "Check address" }
+  };
+  function offerCodeOf(item) {
+    const m = /\bOP_[A-Z0-9]+/.exec((pick(item, "Name__c", "name") || "") + " " +
+                                   (pick(item, "OfferId__c", "OfferTreatmentCode__c", "Id__c") || ""));
+    return m ? m[0] : null;
+  }
+  function tileCopy(item, body, cta) {
+    const s = SHORT_COPY[offerCodeOf(item)];
+    if (s) return { body: s.body, cta: s.cta || cta };
+    const plain = String(body).replace(/<[^>]+>/g, "");
+    const first = (plain.match(/^[^.!?]+[.!?]/) || [plain])[0].trim();
+    return { body: first.length > 120 ? first.slice(0, 117).trim() + "..." : first, cta: cta };
+  }
 
   // Accept a live SP decision only when it serves a known Optus offer, so a stale
   // serve from another demo is ignored and the local offer shows instead. Keys on
@@ -189,11 +217,12 @@
                     || imageFromTreatment(pick(item, "TreatmentOutput__c", "treatmentOutput"));
     const code    = pick(item, "OfferId__c", "OfferTreatmentCode__c", "Id__c") || "—";
 
+    const short = tileCopy(item, body, cta);
     setEyebrow("For you"); // personalised again (generic reset)
     document.getElementById("offer-heading").textContent = heading;
-    document.getElementById("offer-body").innerHTML = body; // body carries <strong>/entities
+    document.getElementById("offer-body").textContent = short.body;
     const ctaEl = document.getElementById("offer-cta");
-    ctaEl.textContent = cta;
+    ctaEl.textContent = short.cta;
     ctaEl.setAttribute("href", url);
     document.getElementById("offer-code").textContent = code;
     document.getElementById("offer-source").textContent = source;
