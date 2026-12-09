@@ -427,3 +427,61 @@ h3.section { font-size: 18px; font-weight: 800; letter-spacing: -.3px; margin: 0
 .op .op-watch { background:
   linear-gradient(90deg, #000 38%, rgba(0,0,0,.55) 70%, rgba(0,0,0,.35)),
   url('https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=700&q=80&auto=format&fit=crop') right center / cover no-repeat; }
+
+/* ── liquid glass pass ───────────────────────────────────────────────── */
+/* backdrop: soft Optus teal + magenta light so the glass has something to refract */
+.op { background:
+  radial-gradient(420px 320px at 110% 18%, rgba(168,57,159,.20), transparent 65%),
+  radial-gradient(380px 300px at -20% 46%, rgba(0,130,142,.22), transparent 65%),
+  radial-gradient(360px 280px at 120% 78%, rgba(247,206,70,.20), transparent 65%),
+  linear-gradient(180deg, #e9f2f3 0%, #f3f1f5 100%); }
+.op .op-top { background:
+  radial-gradient(260px 160px at 85% 0%, rgba(255,255,255,.22), transparent 70%),
+  linear-gradient(160deg, #0a9aa6 0%, #00828e 45%, #0b6e78 100%);
+  padding-bottom: 70px; border-radius: 0 0 28px 28px; }
+.op .op-main { margin-top: -52px; }
+.op .op-ico { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); border-radius: 50%;
+  backdrop-filter: blur(10px) saturate(160%); -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 12px rgba(0,0,0,.10); }
+
+/* glass cards */
+.op .op-card, .op section.foryou.op-offer {
+  background: rgba(255,255,255,.62) !important; border: 1px solid rgba(255,255,255,.75);
+  backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-radius: 22px !important; box-shadow: 0 10px 30px rgba(0,60,70,.10), inset 0 1px 0 rgba(255,255,255,.95);
+  padding: 16px 16px 18px; }
+.op .op-offer, .op .op-static { margin-top: 0; margin-bottom: 14px; }
+.op section.foryou.op-offer, .op .op-card.op-offer { border-top-left-radius: 22px !important; }
+
+/* the tab becomes a glossy chip INSIDE the card (was a tab hanging off the top edge) */
+.op .op-tab, .op section.foryou .eyebrow {
+  position: static !important; display: inline-flex; align-items: center; height: 24px; line-height: 24px;
+  padding: 0 11px; margin: 0 0 10px; border-radius: 999px !important; font-size: 12px; font-weight: 700; letter-spacing: .1px;
+  background: linear-gradient(180deg, #c04fb6 0%, #a8399f 100%) !important; color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 2px 8px rgba(168,57,159,.28); }
+.op section.foryou .copy { display: flex; flex-direction: column; align-items: flex-start; }
+.op section.foryou .art { border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.op .op-x { top: 14px; right: 14px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.7);
+  border: 1px solid rgba(255,255,255,.9); font-size: 14px; line-height: 26px; }
+
+/* buttons: glossy yellow, glass outline */
+.op a.cta, .op section.foryou a.cta {
+  background: linear-gradient(180deg, #ffe07a 0%, #f7ce46 100%) !important; border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 4px 12px rgba(247,206,70,.40) !important; }
+.op .op-outline { border: 1px solid rgba(0,0,0,.18); background: rgba(255,255,255,.55); border-radius: 12px;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+/* quick tiles and chips */
+.op .op-tile { border-radius: 18px; background: linear-gradient(160deg, #0a9aa6 0%, #0b6e78 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 6px 16px rgba(0,110,120,.22); }
+.op .op-due, .op .op-plan, .op .op-xmas { background: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.85);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.op .op-xmas { border-radius: 14px; }
+.op .op-watch { border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+
+/* floating glass tab bar */
+.op .op-tabbar { bottom: 10px; margin: 0 12px; border: 1px solid rgba(255,255,255,.8); border-radius: 28px;
+  background: rgba(255,255,255,.68); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 12px 30px rgba(0,40,50,.16), inset 0 1px 0 rgba(255,255,255,.9); padding: 6px; }
+.op .op-tabbar a { border-radius: 22px; padding: 6px 10px; }
+.op .op-tabbar a.on { background: rgba(0,130,142,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
