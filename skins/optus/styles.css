@@ -386,3 +386,44 @@ h3.section { font-size: 18px; font-weight: 800; letter-spacing: -.3px; margin: 0
 .op section.foryou .copy { order: 1; }
 .op a.cta, .op section.foryou a.cta { text-transform: none !important; letter-spacing: 0 !important; }
 .op section.foryou .src { display: none !important; }
+
+/* ── polish pass ─────────────────────────────────────────────────────── */
+.op { --op-mag:#a8399f; }
+/* tabs: smaller, flush on the card, card corner squared under the tab */
+.op .op-offer { margin-top: 34px; }
+.op .op-static { margin-top: 38px; }
+.op .op-tab, .op section.foryou .eyebrow {
+  top: -24px; height: 24px; line-height: 24px; padding: 0 12px; font-size: 13px; font-weight: 600;
+  border-radius: 10px 10px 0 0; box-shadow: none; }
+.op section.foryou.op-offer, .op .op-card.op-offer { border-top-left-radius: 0; }
+/* header: a calmer curve, more breathing room */
+.op .op-top { padding: 44px 18px 64px; }
+.op .op-id { gap: 8px; }
+.op .op-logo { height: 18px; opacity: .95; }
+.op .op-user { font-size: 21px; }
+.op .op-ico { width: 42px; height: 42px; border-radius: 11px; background: rgba(255,255,255,.16); }
+.op .op-wave { height: 34px; border-radius: 100% 100% 0 0 / 100% 100% 0 0; left: -20%; right: -20%; }
+.op .op-main { margin-top: -26px; }
+/* cards: consistent radius and shadow */
+.op .op-card, .op section.foryou.op-offer { border-radius: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.04); }
+.op section.foryou h2, .op .op-static h2 { font-size: 17px; }
+.op section.foryou .art { width: 92px; min-width: 92px; height: 104px; border-radius: 12px; }
+.op a.cta, .op section.foryou a.cta { padding: 9px 16px; font-size: 14px; border-radius: 9px; }
+.op .op-outline { padding: 8px 22px; font-size: 14px; border-radius: 9px; }
+/* tiles: even gutters */
+.op .op-tiles { gap: 8px; border-radius: 0; overflow: visible; }
+.op .op-tile { border-radius: 12px; font-size: 13px; padding: 14px 6px; }
+/* shop tags: quieter */
+.op #catalog .product .meta .price { top: -9px; font-size: 10px; font-weight: 600; padding: 1px 8px; letter-spacing: .2px; }
+.op #catalog .product .ph { border-radius: 14px; }
+/* watch banner: black, product on the right, like the app */
+.op .op-watch { height: 132px; justify-content: flex-start; padding-left: 22px;
+  background: #000 url('https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=700&q=80&auto=format&fit=crop') right center / auto 100% no-repeat; }
+.op .op-watch-txt { font-size: 26px; text-align: left; }
+.op .op-foot { padding: 4px 0 12px; }
+.op .op-top { padding-bottom: 56px; }
+.op .op-wave { display: none; }
+.op .op-main { margin-top: -40px; }
+.op .op-watch { background:
+  linear-gradient(90deg, #000 38%, rgba(0,0,0,.55) 70%, rgba(0,0,0,.35)),
+  url('https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=700&q=80&auto=format&fit=crop') right center / cover no-repeat; }
