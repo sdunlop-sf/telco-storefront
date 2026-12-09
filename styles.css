@@ -276,3 +276,113 @@ h3.section { font-size: 18px; font-weight: 800; letter-spacing: -.3px; margin: 0
 
 /* Optus skin: readable eyebrow on the dark hero */
 .foryou .eyebrow { color: #f7ce46 !important; }
+
+/* ═════════════════════════════════════════════════════════════════════
+ * OPTUS APP UI (copies the My Optus home screen). Scoped to .op.
+ * ═════════════════════════════════════════════════════════════════════ */
+.op { --op-teal:#00828e; --op-teal-d:#0b6e78; --op-yellow:#f7ce46; --op-mag:#b83dba; --op-bg:#f1f3f4;
+      background: var(--op-bg); font-family: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif; color:#111; }
+.op .op-top { background: var(--op-teal); color:#fff; padding: 46px 18px 54px; position: relative; }
+.op .op-top-row { display:flex; align-items:center; justify-content:space-between; }
+.op .op-id { display:flex; flex-direction:column; gap:6px; }
+.op .op-logo { height: 20px; width:auto; display:block; }
+.op .op-user { font-size: 22px; font-weight: 800; letter-spacing:-0.2px; text-transform: lowercase; }
+.op .op-icons { display:flex; gap:12px; }
+.op .op-ico { position:relative; width:46px; height:46px; border-radius:12px; background: rgba(255,255,255,.18);
+              display:flex; align-items:center; justify-content:center; }
+.op .op-badge { position:absolute; top:-6px; right:-6px; background:#e3262b; color:#fff; font-size:12px; font-weight:700;
+                width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.op .op-wave { position:absolute; left:0; right:0; bottom:-1px; height:40px; background: var(--op-bg);
+               border-radius: 0 60% 0 0 / 0 100% 0 0; }
+.op .op-main { padding: 0 14px 90px; margin-top: -30px; position: relative; }
+.op .op-card { background:#fff; border-radius:16px; padding:16px; margin: 0 0 14px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+
+/* offer cards with the magenta tab */
+.op .op-offer { position:relative; margin-top: 30px; }
+.op section.foryou.op-offer { background:#fff; border-radius:16px; padding:16px; box-shadow:0 2px 8px rgba(0,0,0,.06);
+  display:block; min-height:0; overflow:visible; color:#111; }
+.op .op-tab, .op section.foryou .eyebrow { position:absolute; top:-26px; left:0; background: var(--op-mag) !important; color:#fff !important;
+  font-size:15px; font-weight:700; letter-spacing:0; text-transform:none; padding:6px 14px 10px; border-radius:14px 14px 0 0; }
+.op .op-offer-body { display:flex; gap:12px; align-items:flex-start; }
+.op section.foryou .copy { flex:1; padding:0; background:none; color:#111; }
+.op section.foryou h2, .op .op-static h2 { font-size:18px; line-height:1.3; font-weight:800; margin:2px 0 8px; color:#111; }
+.op section.foryou p, .op .op-static p { font-size:14px; line-height:1.45; margin:0 0 12px; color:#222; }
+.op section.foryou .art { width:96px; min-width:96px; height:110px; border-radius:10px; background-size:cover; background-position:center;
+  position:static; }
+.op section.foryou .cta-row { display:flex; gap:8px; }
+.op a.cta, .op section.foryou a.cta { background: var(--op-yellow) !important; color:#111 !important; font-weight:700; font-size:15px;
+  padding:10px 18px; border-radius:10px; text-decoration:none; box-shadow:none; border:0; }
+.op section.foryou .src { display:block; font-size:10px; color:#999; margin-top:8px; }
+.op .op-static { margin-top: 44px; }
+.op .op-x { position:absolute; top:12px; right:12px; border:0; background:none; font-size:18px; color:#111; }
+.op .op-outline { display:inline-block; border:1.6px solid #111; border-radius:10px; padding:9px 26px; font-weight:700; color:#111;
+  text-decoration:none; font-size:15px; }
+
+/* speed */
+.op .op-tabs { display:flex; border-bottom:2px solid #e6e6e6; margin:-4px -4px 14px; }
+.op .op-tabs span { flex:1; text-align:center; font-weight:700; font-size:16px; color:#555; padding:8px 0; }
+.op .op-tabs span.on { color:#111; border-bottom:4px solid var(--op-teal-d); margin-bottom:-2px; }
+.op .op-speed-body { display:flex; align-items:center; gap:14px; }
+.op .op-gauge-wrap { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.op .op-gauge { width:96px; height:48px; border-radius:96px 96px 0 0; border:12px solid #ddd; border-bottom:0; position:relative;
+  border-left-color: #4aa3a9; box-sizing:border-box; }
+.op .op-needle { position:absolute; left:50%; bottom:0; width:4px; height:30px; background:#4aa3a9; border-radius:3px;
+  transform-origin: bottom center; transform: translateX(-50%) rotate(-50deg); }
+.op .op-plan { background:#e3f1f2; color:var(--op-teal-d); font-weight:700; font-size:13px; padding:4px 12px; border-radius:12px; }
+.op .op-typ { font-size:13px; color:#333; margin-bottom:6px; }
+.op .op-i { display:inline-flex; width:15px; height:15px; border:1.4px solid #333; border-radius:50%; font-size:10px; align-items:center;
+  justify-content:center; margin-left:4px; }
+.op .op-sp { font-size:13px; color:#333; margin:3px 0; }
+.op .op-sp b { font-size:19px; color:var(--op-teal-d); margin:0 4px; }
+.op .op-arrow { display:inline-flex; width:18px; height:18px; border:1.4px solid #333; border-radius:50%; font-size:11px;
+  align-items:center; justify-content:center; }
+
+/* tiles */
+.op .op-tiles { display:flex; gap:2px; margin:0 0 14px; border-radius:14px; overflow:hidden; }
+.op .op-tile { flex:1; background: var(--op-teal-d); color:#fff; text-decoration:none; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:6px; padding:16px 6px; font-weight:700; font-size:14px; text-align:center; }
+
+/* bill */
+.op .op-bill { display:flex; align-items:center; justify-content:space-between; }
+.op .op-amount { font-size:28px; font-weight:800; }
+.op .op-due { background:#eef1f3; border-radius:20px; padding:8px 14px; font-size:13px; font-weight:600; }
+
+/* shop */
+.op .op-shop-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; }
+.op .op-shop-head h3 { margin:0; font-size:20px; font-weight:800; }
+.op .op-shop-head a { color: var(--op-teal-d); font-weight:700; text-decoration:none; font-size:15px; }
+.op #catalog.grid { display:flex !important; gap:14px; overflow-x:auto; padding: 14px 0 4px; grid-template-columns:none; }
+.op #catalog .product { flex:0 0 72px; background:none; box-shadow:none; border:0; position:relative; cursor:pointer; text-align:center; }
+.op #catalog .product .ph { width:72px; height:72px; border-radius:12px; background-size:cover; background-position:center; }
+.op #catalog .product .meta { padding:6px 0 0; }
+.op #catalog .product .meta .chip, .op #catalog .product .meta .sub { display:none; }
+.op #catalog .product .meta .name { font-size:13px; font-weight:500; color:#222; }
+.op #catalog .product .meta .price { position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--op-mag);
+  color:#fff; font-size:11px; font-weight:700; padding:2px 9px; border-radius:10px; white-space:nowrap; }
+.op #catalog .product.viewed .ph { outline:3px solid var(--op-yellow); }
+.op .op-xmas { margin-top:14px; background:#eaf2f6; border-radius:10px; padding:12px; display:flex; gap:10px; align-items:center;
+  font-size:13px; font-weight:600; }
+.op .op-xmas a { color: var(--op-teal-d); font-weight:700; text-decoration:none; white-space:nowrap; }
+
+/* watch banner */
+.op .op-watch { height:150px; border-radius:16px; margin:0 0 14px; background:
+  linear-gradient(90deg, rgba(0,0,0,.65), rgba(0,0,0,.2)),
+  url('https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=900&q=80&auto=format&fit=crop') center/cover;
+  display:flex; align-items:center; justify-content:center; }
+.op .op-watch-txt { color:#fff; font-size:28px; font-weight:800; letter-spacing:1px; text-align:center; }
+.op .op-watch-txt small { display:block; font-size:12px; letter-spacing:3px; color:#7ed99a; }
+.op .op-apple::before { content:"\F8FF"; margin-right:4px; }
+
+.op .op-hidden { display:none !important; }
+.op .op-foot { text-align:center; font-size:11px; color:#888; padding:8px 0; }
+
+/* tab bar */
+.op .op-tabbar { position:sticky; bottom:0; left:0; right:0; background:#fff; display:flex; justify-content:space-around;
+  padding:8px 6px 14px; border-top:1px solid #e3e3e3; }
+.op .op-tabbar a { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:12px; color:#333; text-decoration:none;
+  padding:6px 12px; border-radius:16px; }
+.op .op-tabbar a.on { background:#e8eef0; color: var(--op-teal-d); font-weight:700; }
+.op section.foryou .art { order: 2; }
+.op section.foryou .copy { order: 1; }
+.op a.cta, .op section.foryou a.cta { text-transform: none !important; letter-spacing: 0 !important; }
+.op section.foryou .src { display: none !important; }

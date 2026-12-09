@@ -101,7 +101,7 @@
     // Per-persona Optus recommendation, rendered locally until the live serve
     // resolves (and as the guaranteed-clean fallback). Matches the email creative.
     "003Kh00001uijWCIAY": { // Sarah — neutral opener (no offer) so Beat 1's live flip to OP_ENGAGE1 is visible
-      eyebrow: "Welcome back, Sarah",
+      eyebrow: "For you",
       heading: "Your services, all in one place",
       body: "Your <strong>$89 Phone Promo Plan</strong> and <strong>Home Fast nbn</strong> are connected and up to date. Your bill, usage and offers are all here when you need them.",
       cta: "View my services", url: "#",
@@ -113,7 +113,7 @@
       cta: "Find out more", url: "#",
       img: "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=1000&q=80&auto=format&fit=crop" },
     "003Kh00001uijWEIAY": { // Priya — win-back (composition persona)
-      eyebrow: "We'd love you back",
+      eyebrow: "Welcome back offer",
       heading: "Come back to Optus, Priya",
       body: "It's been a few weeks since you left. Bring your number back and <strong>your first month is on us</strong>, with no lock-in contract.",
       cta: "See my offer", url: "#",
@@ -189,7 +189,7 @@
                     || imageFromTreatment(pick(item, "TreatmentOutput__c", "treatmentOutput"));
     const code    = pick(item, "OfferId__c", "OfferTreatmentCode__c", "Id__c") || "—";
 
-    setEyebrow("Recommended for you"); // personalised again (generic reset)
+    setEyebrow("For you"); // personalised again (generic reset)
     document.getElementById("offer-heading").textContent = heading;
     document.getElementById("offer-body").innerHTML = body; // body carries <strong>/entities
     const ctaEl = document.getElementById("offer-cta");

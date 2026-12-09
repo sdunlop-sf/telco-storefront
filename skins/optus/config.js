@@ -51,17 +51,17 @@ window.DEMO_CONFIG = {
   CATALOG: {
     phones: {
       id: "PROD_PHONES", category: "CAT_PHONES", label: "Phones",
-      sub: "iPhone 18 Pro and more", price: "from $0 upfront",
+      sub: "iPhone 18 Pro and more", price: "Offer",
       img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=80&auto=format&fit=crop"
     },
     sim: {
       id: "PROD_SIM", category: "CAT_SIM", label: "SIM Plans",
-      sub: "Bring your own phone", price: "see plans",
+      sub: "Bring your own phone", price: "Offer",
       img: "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=600&q=80&auto=format&fit=crop"
     },
     home: {
       id: "PROD_HOME", category: "CAT_HOME", label: "Home Internet",
-      sub: "nbn and 5G Home Internet", price: "see plans",
+      sub: "nbn and 5G Home Internet", price: "Offer",
       img: "https://images.unsplash.com/photo-1606904825846-647eb07f5be2?w=600&q=80&auto=format&fit=crop"
     },
     watch: {
@@ -71,7 +71,7 @@ window.DEMO_CONFIG = {
     },
     tablet: {
       id: "PROD_TABLET", category: "CAT_TABLET", label: "Tablets",
-      sub: "iPad with its own data", price: "see deals",
+      sub: "iPad with its own data", price: "Offer",
       img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&q=80&auto=format&fit=crop"
     }
   }
