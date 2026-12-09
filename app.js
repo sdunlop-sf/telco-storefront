@@ -25,49 +25,44 @@
   // knowledge — the decision for each is served live by SP. Swapping personas
   // per demo is a config concern, not a code concern; kept here for the demo
   // switcher convenience only.
-  // Medibank re-skin: the "account" is now a MEMBER PROFILE at Medibank — the
-  // health covers held (hospital / extras / combined) plus the life-stage signals
-  // the engine reads to decide the next best interaction. Each item is a cover
-  // line.
+  // Optus skin: the "account" is a CUSTOMER PROFILE at Optus: the services held
+  // (mobile, home internet, devices) plus the signals the engine reads to decide
+  // the next best interaction. Each item is a service line.
   const PERSONAS = [
-    { id: "003Kh00001uijWCIAY", name: "Sarah Mitchell", tag: "Combined member · extras under-used",
+    { id: "003Kh00001uijWCIAY", name: "Sarah Mitchell", tag: "Mobile + Home Fast nbn",
       account: {
-        since: "Medibank member since 2019", tier: "Combined Hospital & Extras",
+        since: "With Optus since 2019", tier: "Mobile + Home Internet",
         policies: [
-          { kind: "Hospital", label: "Silver Hospital · NSW", ref: "Medibank",
-            premium: "$198 / mth", status: "Active" },
-          { kind: "Extras", label: "Top Extras", ref: "Dental · optical · physio",
-            premium: "$620 unclaimed", status: "Limits reset soon" }
+          { kind: "Mobile", label: "$89 Phone Promo Plan", ref: "iPhone 15 Pro (paid off)",
+            premium: "$89 / mth", status: "Active" },
+          { kind: "Home Internet", label: "Home Fast nbn", ref: "Typical 500Mbps",
+            premium: "Bill $117 due 21 Dec", status: "Active" }
         ]
       } },
-    { id: "003Kh00001uijWDIAY", name: "Daniel Okafor", tag: "Renewal approaching",
+    { id: "003Kh00001uijWDIAY", name: "Daniel Okafor", tag: "Contract ending soon",
       account: {
-        since: "Medibank member since 2020", tier: "Combined Hospital & Extras",
+        since: "With Optus since 2020", tier: "Mobile customer",
         policies: [
-          { kind: "Hospital", label: "Bronze Hospital · VIC", ref: "Medibank",
-            renewsInDays: 3, premium: "Renews in 3 days", status: "Due to renew" },
-          { kind: "Extras", label: "Mid Extras", ref: "Dental · optical",
-            premium: "Renews in 3 days", status: "Due to renew" }
+          { kind: "Mobile", label: "$69 SIM Plan", ref: "24-month device plan",
+            renewsInDays: 5, premium: "Ends in 5 days", status: "Due to renew" }
         ]
       } },
-    { id: "003Kh00001uijWEIAY", name: "Priya Sharma", tag: "Lapsed cover",
+    { id: "003Kh00001uijWEIAY", name: "Priya Sharma", tag: "Ported out",
       account: {
-        since: "Medibank member since 2016", tier: "Former member",
+        since: "With Optus since 2016", tier: "Former customer",
         policies: [
-          { kind: "Combined", label: "Hospital & Extras · QLD", ref: "Medibank",
-            renewsInDays: 2, premium: "Lapsed 4 weeks ago", status: "Lapsed" }
+          { kind: "Mobile", label: "Number ported out", ref: "4 weeks ago",
+            renewsInDays: 2, premium: "Win-back eligible", status: "Lapsed" }
         ]
       } },
-    { id: "003Kh00001uijWFIAY", name: "Tom Bennett", tag: "Hospital-only · extras-ready",
+    { id: "003Kh00001uijWFIAY", name: "Tom Bennett", tag: "SIM only, no home internet",
       account: {
-        since: "Medibank member since 2014", tier: "Hospital-only member",
+        since: "With Optus since 2014", tier: "SIM-only customer",
         policies: [
-          { kind: "Hospital", label: "Silver Plus Hospital", ref: "Medibank",
-            premium: "$176 / mth", status: "Active" },
-          { kind: "Extras", label: "Extras cover", ref: "Not held",
-            premium: "Not with Medibank", status: "Extras opportunity" },
-          { kind: "Bundle", label: "Package discount", ref: "Not applied",
-            premium: "Combine to save", status: "Available" }
+          { kind: "Mobile", label: "$59 SIM Plan", ref: "Own phone (4 years old)",
+            premium: "$59 / mth", status: "Active" },
+          { kind: "Home Internet", label: "Not with Optus", ref: "Not held",
+            premium: "Bundle to save", status: "Opportunity" }
         ]
       } }
   ];
@@ -88,80 +83,69 @@
   // hero every visitor sees, no account chrome. Picking a customer swaps this
   // for the DH-arbitrated, SP-served personal offer (the inbound-parity beat).
   const GENERIC_OFFER = {
-    eyebrow: "Medibank",
-    heading: "Cover for a healthier you.",
-    body: "Hospital, extras and combined health cover built around your life — <strong>sign in</strong> and your next best move re-shapes to you.",
-    cta: "Get a quote",
+    eyebrow: "Optus",
+    heading: "Yes, there's more to Optus.",
+    body: "Mobile, home internet and the latest devices in one place. <strong>Sign in</strong> and your next best move re-shapes to you.",
+    cta: "Shop now",
     url: "#",
-    img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1000&q=80&auto=format&fit=crop"
+    img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1000&q=80&auto=format&fit=crop"
   };
 
   // Per-persona local offer shown in the logged-in hero when the live SP serve
   // has not resolved yet (fresh identity, item graph mid-refresh, propagation
   // lag). Mirrors each persona's lead decision so the logged-in page is always a
-  // complete Medibank mock-up. A live SP decision ALWAYS overrides this — the
+  // complete Optus mock-up. A live SP decision ALWAYS overrides this — the
   // fallback only fills the gap so the hero never shows an empty "no-decision"
   // state in front of a member. Keyed by Contact Id.
   const FALLBACK_OFFER = {
-    // Per-persona Medibank recommendation, rendered locally (HERO_SOURCE
-    // "fallback") so the hero is guaranteed-clean and matches the email creative.
-    // (SP's live serve reads from a stale DC item-graph snapshot; until that is
-    // refreshed we render the correct creative here rather than serve a ghost.)
-    "003Kh00001uijWCIAY": { // Sarah — neutral opener (no offer) so Beat 1's live flip to MB_ENGAGE1 is visible
+    // Per-persona Optus recommendation, rendered locally until the live serve
+    // resolves (and as the guaranteed-clean fallback). Matches the email creative.
+    "003Kh00001uijWCIAY": { // Sarah — neutral opener (no offer) so Beat 1's live flip to OP_ENGAGE1 is visible
       eyebrow: "Welcome back, Sarah",
-      heading: "Your cover, all in one place",
-      body: "Your <strong>Silver Hospital</strong> and <strong>Top Extras</strong> cover are active. Claims, limits and your Live Better rewards are all here when you need them.",
-      cta: "View my cover", url: "#",
-      img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1000&q=80&auto=format&fit=crop" },
-    "003Kh00001uijWDIAY": { // Daniel — Retention / Stay Covered (MB_RETURN1)
-      eyebrow: "A note from your Medibank team",
-      heading: "Let's keep you covered, Daniel",
-      body: "Your cover is coming up for renewal and we don't want you left without it. <strong>Renew in a couple of minutes</strong> so there's no gap in your cover and no waiting periods to serve again.",
-      cta: "Renew my cover", url: "#",
-      img: "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1000&q=80&auto=format&fit=crop" },
-    "003Kh00001uijWEIAY": { // Priya — Retention / win-back (MB_RETURN1 / composition persona)
-      eyebrow: "A note from your Medibank team",
-      heading: "Let's get you covered again, Priya",
-      body: "It's been a few weeks since your cover lapsed. No pressure — just a <strong>fresh start</strong> whenever you're ready, so your health is looked after again.",
-      cta: "Reactivate my cover", url: "#",
-      img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1000&q=80&auto=format&fit=crop" },
-    "003Kh00001uijWFIAY": { // Tom — Upgrade / Add Extras (MB_UPGRADE1)
-      eyebrow: "Recommended for you",
-      heading: "Add extras and get more from your cover",
-      body: "You're already with us for hospital. Add extras and you're covered for the everyday things that add up — <strong>dental, optical, physio and more</strong> — all on the one membership.",
-      cta: "See my extras options", url: "#",
-      img: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1000&q=80&auto=format&fit=crop" }
+      heading: "Your services, all in one place",
+      body: "Your <strong>$89 Phone Promo Plan</strong> and <strong>Home Fast nbn</strong> are connected and up to date. Your bill, usage and offers are all here when you need them.",
+      cta: "View my services", url: "#",
+      img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1000&q=80&auto=format&fit=crop" },
+    "003Kh00001uijWDIAY": { // Daniel — Loyalty offer (OP_RETURN1)
+      eyebrow: "Loyalty offer",
+      heading: "Get up to $30/month off SIM plans",
+      body: "For a whole year when you <strong>add a new service</strong> on an eligible SIM plan. Ends 13/1. Terms apply.",
+      cta: "Find out more", url: "#",
+      img: "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=1000&q=80&auto=format&fit=crop" },
+    "003Kh00001uijWEIAY": { // Priya — win-back (composition persona)
+      eyebrow: "We'd love you back",
+      heading: "Come back to Optus, Priya",
+      body: "It's been a few weeks since you left. Bring your number back and <strong>your first month is on us</strong>, with no lock-in contract.",
+      cta: "See my offer", url: "#",
+      img: "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=1000&q=80&auto=format&fit=crop" },
+    "003Kh00001uijWFIAY": { // Tom — Upgrade / iPhone 18 Pro (OP_UPGRADE1)
+      eyebrow: "Hot offer",
+      heading: "Save $400 on iPhone 18 Pro and 18 Pro Max",
+      body: "When you stay on our <strong>$89 Phone Promo Plan</strong> for 36 months. Ends 17/2/27. Total plan fees $3,084 plus device cost. Terms apply.",
+      cta: "18 Pro", url: "#",
+      img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=1000&q=80&auto=format&fit=crop" }
   };
 
-  // Accept a live SP decision only when it serves a known Medibank offer, so a
-  // stale non-Medibank serve is ignored and the local offer shows instead.
-  // Offer Ids are regenerated on every rebuild, so acceptance keys on the MEDIBANK
-  // BRAND TOKEN carried in the hydrated treatment (the card chip / footer / SMS
-  // all say "Medibank" / medibank.com.au). Core MB_ offers only — A2A offers
-  // (OFFMEDIBANK*) never serve here. Add 15-char Id prefixes to MEDIBANK_OFFER_IDS
-  // after a build if you want an exact-Id guard as well.
-  const MEDIBANK_OFFER_IDS = new Set([]);
-  const OTHER_BRANDS = /\b(westpac|nrma|my nrma|suncorp|aa insurance|aainsurance|bupa|telco|ampol|chargefox)\b/i;
-  function isMedibankItem(item) {
-    const oid = pick(item, "OfferId__c", "offerId");
-    if (oid && MEDIBANK_OFFER_IDS.has(String(oid).substring(0, 15))) return true;
-    // Medibank offer code in the treatment name (e.g. "MB_ENGAGE1 web").
-    if (/\bMB_[A-Z0-9]+/.test(pick(item, "Name__c", "name") || "")) return true;
-    // Brand-token discriminator (works regardless of offer-Id churn). URLs are
-    // stripped first: hosted images live on the telco-storefront site, which
-    // would otherwise trip the "telco" guard below.
+
+  // Accept a live SP decision only when it serves a known Optus offer, so a stale
+  // serve from another demo is ignored and the local offer shows instead. Keys on
+  // the OP_ offer code in the treatment name, else the Optus brand token in the
+  // treatment text. A2A offers (OFFOPTUS*) never serve here.
+  const OTHER_BRANDS = /\b(medibank|westpac|nrma|my nrma|suncorp|aa insurance|aainsurance|bupa|ampol|chargefox)\b/i;
+  function isOptusItem(item) {
+    if (/\bOP_[A-Z0-9]+/.test(pick(item, "Name__c", "name") || "")) return true;
     const txt = ((pick(item, "TreatmentOutput__c", "treatmentOutput") || "") + " " +
                  (pick(item, "OfferHeading__c", "offerHeading") || "") + " " +
                  (pick(item, "OfferBody__c", "offerBody") || ""))
                 .replace(/https?:\/\/[^\s"'<>)]+/g, " ");
-    if (/medibank/i.test(txt)) return true;          // Medibank markers first
-    if (OTHER_BRANDS.test(txt)) return false;        // leftover Westpac / AAI / NRMA / telco serve
+    if (OTHER_BRANDS.test(txt)) return false;
+    if (/optus/i.test(txt)) return true;
     return false;
   }
 
   const CAT_LABEL = {
-    CAT_HOSPITAL: "Hospital Cover", CAT_EXTRAS: "Extras Cover",
-    CAT_COMBINED: "Combined Cover", CAT_AMBULANCE: "Ambulance Cover", CAT_OVERSEAS: "Overseas Cover"
+    CAT_PHONES: "Phones", CAT_SIM: "SIM Plans", CAT_HOME: "Home Internet",
+    CAT_WATCH: "Watches", CAT_TABLET: "Tablets"
   };
 
   let state = { individualId: "", lastCategory: null, lastDecision: null };
@@ -231,7 +215,7 @@
       JSON.stringify(state.lastDecision, null, 2);
   }
 
-  // Populate the logged-in "Medibank" member summary from the selected persona.
+  // Populate the logged-in "Optus" member summary from the selected persona.
   // Demo dressing only — this is NOT SP/decision data; it just makes the offer
   // land inside a believable account context. Hidden when anonymous.
   function renderAccount(persona) {
@@ -243,7 +227,7 @@
     document.getElementById("acct-avatar").textContent = (persona.name || "s").trim()[0];
     document.getElementById("acct-name").textContent = (persona.name || "").split(" ")[0];
     document.getElementById("acct-since").textContent = a.since || "Welcome back";
-    document.getElementById("acct-tier").textContent = a.tier || "Medibank member";
+    document.getElementById("acct-tier").textContent = a.tier || "Optus customer";
 
     // Render one card per care item. An item due soon ("due" / "overdue" /
     // "review" or within 7 days) is flagged so the care-continuity beat lands
@@ -323,9 +307,9 @@
     return true;
   }
 
-  // Render the generic, un-personalised Medibank hero for an anonymous visitor.
+  // Render the generic, un-personalised Optus hero for an anonymous visitor.
   // Paints the native hero fields directly (synthetic content, not an SP call),
-  // hides the Medibank account chrome, and restores the native hero if a
+  // hides the Optus account chrome, and restores the native hero if a
   // drop-in treatment card was previously injected (persona -> anonymous).
   function renderGeneric() {
     renderAccount(null); // no account chrome when anonymous
@@ -417,7 +401,7 @@
     if (!id) return renderGeneric(); // anonymous visitor -> un-personalised brand hero
 
     // Mock-up mode: skip SP entirely and render the local home offer. The
-    // logged-in page is a complete Medibank visual with no Data Cloud dependency.
+    // logged-in page is a complete Optus visual with no Data Cloud dependency.
     if ((cfg.HERO_SOURCE || "live") === "fallback") {
       if (renderFallback(id, "home offer · local mock-up")) return;
     }
@@ -445,10 +429,10 @@
       .then((r) => r.json())
       .then((resp) => {
         const item = firstItem(resp);
-        // In "auto" only accept a live decision that serves a known Medibank offer;
+        // In "auto" only accept a live decision that serves a known Optus offer;
         // otherwise fall through to the local home offer (ignores stale serves).
         const accept = item && (item.TreatmentOutput__c || item.OfferHeading__c || item.personalizationContentId)
-          && ((cfg.HERO_SOURCE || "live") !== "auto" || isMedibankItem(item));
+          && ((cfg.HERO_SOURCE || "live") !== "auto" || isOptusItem(item));
         if (accept) {
           const prevOffer = state.lastDecision && state.lastDecision.offerId;
           const newOffer  = pick(item, "OfferId__c", "OfferTreatmentCode__c", "Id__c");
@@ -569,7 +553,7 @@
       state.individualId = sel.value;
       state.lastCategory = null;
       highlight(null);
-      renderAccount(PERSONAS.find(p => p.id === sel.value)); // log in / out of Medibank
+      renderAccount(PERSONAS.find(p => p.id === sel.value)); // log in / out of Optus
       setIdentity(state.individualId);
       requestDecision(); // fresh arrival = serve the DH decision for this person
       startPolling();    // watch for live re-decisions on this identity
@@ -656,7 +640,7 @@
     } else {
       pill.textContent = "LIVE · Salesforce Personalization"; pill.className = "pill live";
       // Open LOGGED IN (default: Sarah) so the parity beat starts in a real
-      // Medibank member account and the served offer updates on refresh as
+      // Optus customer account and the served offer updates on refresh as
       // decisions fire. ?who=anon opens anonymous/generic instead.
       const opening = resolveOpeningPersona();
       if (opening) {

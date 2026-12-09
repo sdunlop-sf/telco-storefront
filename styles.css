@@ -1,15 +1,15 @@
 :root {
-  --ink: #111826;          /* Medibank navy text */
+  --ink: #0d2b2e;          /* deep teal-ink text */
   --muted: #6b6b6b;
   --line: #e6e6e6;
-  --brand: #d6001c;        /* Medibank red */
-  --brand-2: #b00017;      /* deeper red */
-  --brand-ink: #111826;    /* navy */
-  --accent: #d6001c;       /* red CTA */
-  --accent-2: #111826;     /* navy (secondary accent) */
-  --accent-blue: #0078b8;  /* Medibank blue accent (the dotless i) */
-  --tint: #ffe9ec;         /* light red tint (chips / hovers) */
-  --tint-line: #f4b8c0;    /* soft red border */
+  --brand: #0f5c63;        /* teal */
+  --brand-2: #0b474d;      /* deeper teal */
+  --brand-ink: #0d2b2e;    /* teal ink */
+  --accent: #f7ce46;       /* yellow CTA */
+  --accent-2: #b83dba;     /* magenta (offer tags) */
+  --accent-blue: #2f7f87;  /* light teal */
+  --tint: #e6f3f4;         /* light teal tint (chips / hovers) */
+  --tint-line: #b7dadd;    /* soft teal border */
   --bg: #f6f7f9;           /* cool white */
   --card: #ffffff;
   --ink-soft: #2a3342;
@@ -31,8 +31,8 @@ body {
  * ───────────────────────────────────────────────────────────────────── */
 body.ff {
   background:
-    radial-gradient(1200px 600px at 15% -10%, rgba(214,0,28,.24), transparent 60%),
-    radial-gradient(1000px 500px at 110% 20%, rgba(17,24,38,.42), transparent 55%),
+    radial-gradient(1200px 600px at 15% -10%, rgba(47,127,135,.30), transparent 60%),
+    radial-gradient(1000px 500px at 110% 20%, rgba(184,61,186,.25), transparent 55%),
     #0a0e16;
   min-height: 100vh;
 }
@@ -269,3 +269,10 @@ h3.section { font-size: 18px; font-weight: 800; letter-spacing: -.3px; margin: 0
   .phone-screen { width: 100%; height: auto; aspect-ratio: auto; border-radius: 0; overflow: visible; }
   .dock { padding: 0 12px; box-sizing: border-box; }
 }
+
+/* Optus skin: text wordmark (no logo image), dark text on the yellow CTA */
+.brand-word { font-size: 26px; font-weight: 900; letter-spacing: -0.5px; color: var(--brand); text-decoration: none; }
+.cta, a.cta { color: #111 !important; }
+
+/* Optus skin: readable eyebrow on the dark hero */
+.foryou .eyebrow { color: #f7ce46 !important; }

@@ -1,6 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────
- * Medibank app — demo config (Medibank private health insurer: hospital,
- * extras, combined; ambulance, overseas, Live Better).
+ * My Optus app (demo) — config. Mobile, home internet and devices.
  *
  * This is the ONE file you edit to flip the app from local mock to live SP.
  * MOCK_MODE false loads the Data 360 Web SDK beacon and lets Salesforce
@@ -10,7 +9,7 @@ window.DEMO_CONFIG = {
   MOCK_MODE: false,
 
   // Shown in the header / footer. Pure cosmetics.
-  BRAND: "Medibank",
+  BRAND: "Optus",
 
   // Beacon from the 4b Website/App connector (harness shared across demos).
   BEACON_URL: "https://cdn.c360a.salesforce.com/beacon/c360a/5e39738b-7dd0-46b3-b82d-10a7983da2fd/scripts/c360a.min.js",
@@ -34,46 +33,46 @@ window.DEMO_CONFIG = {
 
   // Where the logged-in "For you" hero sources its offer:
   //   "fallback" -> ALWAYS render the local per-persona home offer (app.js
-  //                 FALLBACK_OFFER). Guaranteed-clean Medibank mock-up, no
+  //                 FALLBACK_OFFER). Guaranteed-clean Optus mock-up, no
   //                 Data Cloud dependency.
   //   "auto"     -> prefer the live SP decision, but only accept it when the
-  //                 served offer is a known Medibank offer (brand token); else
+  //                 served offer is a known Optus offer (brand token); else
   //                 show the local one. Safe (never serves a ghost) AND live.
-  //   "live"     -> trust whatever SP serves, no Medibank guard.
+  //   "live"     -> trust whatever SP serves, no Optus guard.
   HERO_SOURCE: "auto",
 
   // How the "For you" slot renders the SP decision: "treatment" drops the
   // hydrated card in whole; "fields" paints the native hero from fields.
   RENDER_MODE: "fields",
 
-  // Catalogue = Medibank's consumer health cover lines. One fund, many covers —
+  // Catalogue = Optus shop categories. One fund, many covers —
   // hospital, extras and combined plus ambulance and overseas. Browsing a cover
   // sends a Product Browse engagement event (SP re-shapes in session).
   CATALOG: {
-    hospital: {
-      id: "PROD_HOSPITAL", category: "CAT_HOSPITAL", label: "Hospital Cover",
-      sub: "Private room + choice of doctor", price: "get a quote",
-      img: "https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=600&q=80&auto=format&fit=crop"
+    phones: {
+      id: "PROD_PHONES", category: "CAT_PHONES", label: "Phones",
+      sub: "iPhone 18 Pro and more", price: "from $0 upfront",
+      img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=80&auto=format&fit=crop"
     },
-    extras: {
-      id: "PROD_EXTRAS", category: "CAT_EXTRAS", label: "Extras Cover",
-      sub: "Dental + optical + physio", price: "get a quote",
-      img: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80&auto=format&fit=crop"
+    sim: {
+      id: "PROD_SIM", category: "CAT_SIM", label: "SIM Plans",
+      sub: "Bring your own phone", price: "see plans",
+      img: "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=600&q=80&auto=format&fit=crop"
     },
-    combined: {
-      id: "PROD_COMBINED", category: "CAT_COMBINED", label: "Combined Cover",
-      sub: "Hospital + extras in one", price: "get a quote",
-      img: "https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=600&q=80&auto=format&fit=crop"
+    home: {
+      id: "PROD_HOME", category: "CAT_HOME", label: "Home Internet",
+      sub: "nbn and 5G Home Internet", price: "see plans",
+      img: "https://images.unsplash.com/photo-1606904825846-647eb07f5be2?w=600&q=80&auto=format&fit=crop"
     },
-    ambulance: {
-      id: "PROD_AMBULANCE", category: "CAT_AMBULANCE", label: "Ambulance Cover",
-      sub: "Emergency transport cover", price: "get a quote",
-      img: "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=600&q=80&auto=format&fit=crop"
+    watch: {
+      id: "PROD_WATCH", category: "CAT_WATCH", label: "Watches",
+      sub: "Apple Watch Series 12", price: "New",
+      img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600&q=80&auto=format&fit=crop"
     },
-    overseas: {
-      id: "PROD_OVERSEAS", category: "CAT_OVERSEAS", label: "Overseas Cover",
-      sub: "Visitors + students (OVHC / OSHC)", price: "get a quote",
-      img: "https://images.unsplash.com/photo-1488085061387-422e29b40080?w=600&q=80&auto=format&fit=crop"
+    tablet: {
+      id: "PROD_TABLET", category: "CAT_TABLET", label: "Tablets",
+      sub: "iPad with its own data", price: "see deals",
+      img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&q=80&auto=format&fit=crop"
     }
   }
 };
