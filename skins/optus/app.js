@@ -137,7 +137,7 @@
     OP_REFER1:   { body: "Refer a friend and you both get $50 off your bill.", cta: "Refer a friend" },
     OP_UPGRADE1: { body: "On the $89 Phone Promo Plan, 36 months. Ends 17/2/27.", cta: "Shop now" },
     OP_UPGRADE2: { body: "Biggest screen, longest battery. $89 Phone Promo Plan, 36 months.", cta: "Shop now" },
-    OP_SIMVALUE1:{ body: "$10 off every month for 12 months. No change to your plan or number.", cta: "Add my discount" },
+    OP_SMALLPLAN1:{ body: "100GB for $40/month for 12 months. No lock-in contract.", cta: "Activate my plan" },
     OP_XXMAS1:   { body: "Order by 20 Dec for delivery before Christmas.", cta: "Shop Watch" },
     OP_XBUNDLE1: { body: "Watch, iPad and Home Internet on one bill.", cta: "See bundle" },
     OP_XIPAD1:   { body: "Add an iPad to your plan, from $25/month.", cta: "Shop iPad" },
