@@ -118,12 +118,12 @@
       body: "Bring your number back: <strong>first month on us</strong>, no lock-in.",
       cta: "See my offer", url: "#",
       img: "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=1000&q=80&auto=format&fit=crop" },
-    "003Kh00001uijWFIAY": { // Tom — Upgrade / iPhone 18 Pro (OP_UPGRADE1)
-      eyebrow: "Hot offer",
-      heading: "Save $400 on iPhone 18 Pro and 18 Pro Max",
-      body: "On the <strong>$89 Phone Promo Plan</strong>, 36 months. Ends 17/2/27.",
-      cta: "Shop now", url: "#",
-      img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=1000&q=80&auto=format&fit=crop" }
+    "003Kh00001uijWFIAY": { // Tom — SIM only, neutral opener so Beat 0's live flip to OP_SIMVALUE1 is visible
+      eyebrow: "For you",
+      heading: "Your services, all in one place",
+      body: "Your SIM plan, bill and offers, all up to date.",
+      cta: "View services", url: "#",
+      img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1000&q=80&auto=format&fit=crop" }
   };
 
 
@@ -137,6 +137,7 @@
     OP_REFER1:   { body: "Refer a friend and you both get $50 off your bill.", cta: "Refer a friend" },
     OP_UPGRADE1: { body: "On the $89 Phone Promo Plan, 36 months. Ends 17/2/27.", cta: "Shop now" },
     OP_UPGRADE2: { body: "Biggest screen, longest battery. $89 Phone Promo Plan, 36 months.", cta: "Shop now" },
+    OP_SIMVALUE1:{ body: "$10 off every month for 12 months. No change to your plan or number.", cta: "Add my discount" },
     OP_XXMAS1:   { body: "Order by 20 Dec for delivery before Christmas.", cta: "Shop Watch" },
     OP_XBUNDLE1: { body: "Watch, iPad and Home Internet on one bill.", cta: "See bundle" },
     OP_XIPAD1:   { body: "Add an iPad to your plan, from $25/month.", cta: "Shop iPad" },
