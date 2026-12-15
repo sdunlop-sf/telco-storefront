@@ -25,44 +25,69 @@
   // knowledge — the decision for each is served live by SP. Swapping personas
   // per demo is a config concern, not a code concern; kept here for the demo
   // switcher convenience only.
-  // Optus skin: the "account" is a CUSTOMER PROFILE at Optus: the services held
-  // (mobile, home internet, devices) plus the signals the engine reads to decide
-  // the next best interaction. Each item is a service line.
+  // Bendigo Bank re-skin: the "account" is a B2C banking profile — balances,
+  // products and recent activity the engine reads to decide the next best
+  // step. Contact Ids are the 4b personas the decisions are fired against.
   const PERSONAS = [
-    { id: "003Kh00001uijWCIAY", name: "Sarah Mitchell", tag: "Mobile + Home Fast nbn",
+    { id: "003Kh00001uijWCIAY", name: "Hannah Nguyen", tag: "Established · home loan roll-off in 45 days",
       account: {
-        since: "With Optus since 2019", tier: "Mobile + Home Internet",
+        since: "Bendigo Bank customer since 2012", tier: "Everyday + Home loan",
+        stats: [
+          { value: "&#36;4,280", label: "Everyday account" },
+          { value: "&#36;18,940", label: "Savings" },
+          { value: "45 days", label: "Fixed rate rolls off" }
+        ],
         policies: [
-          { kind: "Mobile", label: "$89 Phone Promo Plan", ref: "iPhone 15 Pro (paid off)",
-            premium: "$89 / mth", status: "Active" },
-          { kind: "Home Internet", label: "Home Fast nbn", ref: "Typical 500Mbps",
-            premium: "Bill $117 due 21 Dec", status: "Active" }
+          { kind: "Home loan", label: "Bendigo fixed rate home loan", ref: "Rolls to variable soon",
+            premium: "Fixed term ending", status: "Review suggested" },
+          { kind: "Everyday account", label: "Bendigo Everyday Account", ref: "BSB 633-000",
+            premium: "Salary paid in", status: "On track" }
+        ],
+        activity: [
+          { what: "Salary credit", when: "Today", amt: "+ &#36;3,912.40" },
+          { what: "Called us · asked about rates", when: "Yesterday", amt: "Contact centre" },
+          { what: "Woolworths Metro", when: "Yesterday", amt: "&#8211; &#36;46.20" },
+          { what: "Home loan repayment", when: "1 Nov", amt: "&#8211; &#36;2,604.00" }
         ]
       } },
-    { id: "003Kh00001uijWDIAY", name: "Daniel Okafor", tag: "Contract ending soon",
+    { id: "003Kh00001uijWDIAY", name: "Daniel Chen", tag: "New customer · joined 3 days ago",
       account: {
-        since: "With Optus since 2020", tier: "Mobile customer",
+        since: "Welcome to Bendigo Bank · joined 3 days ago", tier: "New customer",
+        stats: [
+          { value: "&#36;1,150", label: "Everyday account" },
+          { value: "&#36;0", label: "Savings" },
+          { value: "Day 3", label: "Of your first 30" }
+        ],
         policies: [
-          { kind: "Mobile", label: "$69 SIM Plan", ref: "24-month device plan",
-            renewsInDays: 5, premium: "Ends in 5 days", status: "Due to renew" }
+          { kind: "Everyday", label: "Bendigo Everyday Account", ref: "Opened 3 days ago",
+            premium: "Card on its way", status: "Set-up 2 of 4" },
+          { kind: "Digital", label: "Digital wallet", ref: "Not set up yet",
+            premium: "Pay with your phone", status: "Set up now" }
+        ],
+        activity: [
+          { what: "First deposit", when: "3 days ago", amt: "+ &#36;1,200.00" },
+          { what: "App installed", when: "3 days ago", amt: "Welcome" },
+          { what: "Coffee Supreme", when: "Today", amt: "&#8211; &#36;5.80" }
         ]
       } },
-    { id: "003Kh00001uijWEIAY", name: "Priya Sharma", tag: "Ported out",
+    { id: "003Kh00001uijWFIAY", name: "Anita Kapoor", tag: "Financial hardship arrangement in place",
       account: {
-        since: "With Optus since 2016", tier: "Former customer",
+        since: "Bendigo Bank customer since 2018", tier: "Support arrangement",
+        stats: [
+          { value: "&#36;312", label: "Everyday account" },
+          { value: "Paused", label: "Card repayments" },
+          { value: "In place", label: "Hardship arrangement" }
+        ],
         policies: [
-          { kind: "Mobile", label: "Number ported out", ref: "4 weeks ago",
-            renewsInDays: 2, premium: "Win-back eligible", status: "Lapsed" }
-        ]
-      } },
-    { id: "003Kh00001uijWFIAY", name: "Tom Bennett", tag: "SIM only, no home internet",
-      account: {
-        since: "With Optus since 2014", tier: "SIM-only customer",
-        policies: [
-          { kind: "Mobile", label: "$59 SIM Plan", ref: "Own phone (4 years old)",
-            premium: "$59 / mth", status: "Active" },
-          { kind: "Home Internet", label: "Not with Optus", ref: "Not held",
-            premium: "Bundle to save", status: "Opportunity" }
+          { kind: "Support", label: "Hardship arrangement", ref: "Reviewed with our team",
+            premium: "Repayments adjusted", status: "In place" },
+          { kind: "Credit card", label: "Bendigo Bright credit card", ref: "Card ending 9021",
+            premium: "Repayments paused", status: "Review due" }
+        ],
+        activity: [
+          { what: "Hardship arrangement confirmed", when: "Last week", amt: "Support team" },
+          { what: "Pharmacy", when: "Today", amt: "&#8211; &#36;18.40" },
+          { what: "Rent", when: "1 Nov", amt: "&#8211; &#36;520.00" }
         ]
       } }
   ];
@@ -83,98 +108,76 @@
   // hero every visitor sees, no account chrome. Picking a customer swaps this
   // for the DH-arbitrated, SP-served personal offer (the inbound-parity beat).
   const GENERIC_OFFER = {
-    eyebrow: "Optus",
-    heading: "Yes, there's more to Optus.",
-    body: "Mobile, home internet and the latest devices in one place. <strong>Sign in</strong> and your next best move re-shapes to you.",
-    cta: "Shop now",
+    eyebrow: "Bendigo Bank · Better big bank",
+    heading: "Banking that feels like it's on your side.",
+    body: "Everyday banking, savings, cards and home loans in one app. <strong>Sign in</strong> and your next best step re-shapes to you.",
+    cta: "Explore Bendigo Bank",
     url: "#",
-    img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1000&q=80&auto=format&fit=crop"
+    img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1000&q=80&auto=format&fit=crop"
   };
 
-  // Per-persona local offer shown in the logged-in hero when the live SP serve
-  // has not resolved yet (fresh identity, item graph mid-refresh, propagation
-  // lag). Mirrors each persona's lead decision so the logged-in page is always a
-  // complete Optus mock-up. A live SP decision ALWAYS overrides this — the
-  // fallback only fills the gap so the hero never shows an empty "no-decision"
-  // state in front of a member. Keyed by Contact Id.
-  const FALLBACK_OFFER = {
-    // Per-persona Optus recommendation, rendered locally until the live serve
-    // resolves (and as the guaranteed-clean fallback). Matches the email creative.
-    "003Kh00001uijWCIAY": { // Sarah — neutral opener (no offer) so Beat 1's live flip to OP_ENGAGE1 is visible
-      eyebrow: "For you",
-      heading: "Your services, all in one place",
-      body: "Your plan, nbn, bill and offers, all up to date.",
-      cta: "View services", url: "#",
-      img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1000&q=80&auto=format&fit=crop" },
-    "003Kh00001uijWDIAY": { // Daniel — Loyalty offer (OP_RETURN1)
-      eyebrow: "Loyalty offer",
-      heading: "Get up to $30/month off SIM plans",
-      body: "For a year when you <strong>add a new service</strong>. Ends 13/1.",
-      cta: "Find out more", url: "#",
-      img: "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=1000&q=80&auto=format&fit=crop" },
-    "003Kh00001uijWEIAY": { // Priya — win-back (composition persona)
-      eyebrow: "Welcome back offer",
-      heading: "Come back to Optus, Priya",
-      body: "Bring your number back: <strong>first month on us</strong>, no lock-in.",
-      cta: "See my offer", url: "#",
-      img: "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=1000&q=80&auto=format&fit=crop" },
-    "003Kh00001uijWFIAY": { // Tom — SIM only, neutral opener so Beat 0's live flip to OP_SIMVALUE1 is visible
-      eyebrow: "For you",
-      heading: "Your services, all in one place",
-      body: "Your SIM plan, bill and offers, all up to date.",
-      cta: "View services", url: "#",
-      img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1000&q=80&auto=format&fit=crop" }
+  // Local creative per Bendigo Bank offer code (BB_*). Generic copy, no rates —
+  // used for the per-persona fallback and to fill an image if a live serve
+  // carries none. A live SP decision ALWAYS overrides the fallback.
+  const OFFER_CREATIVE = {
+    BB_ONBOARD1: { eyebrow: "Welcome to Bendigo Bank", heading: "Let's get your app set up the way you like it",
+      body: "Turn on <strong>real-time alerts</strong> and add your card to your <strong>digital wallet</strong> so you can pay with your phone from today.",
+      cta: "Finish set-up", img: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1000&q=80&auto=format&fit=crop" },
+    BB_ONBOARD2: { eyebrow: "Welcome to Bendigo Bank", heading: "Start a savings goal in a minute",
+      body: "Pick something you're saving for and we'll help you <strong>track it from your home screen</strong>. You can change it any time.",
+      cta: "Set a goal", img: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1000&q=80&auto=format&fit=crop" },
+    BB_CARD: { eyebrow: "Picked for you", heading: "A credit card that fits how you spend",
+      body: "Compare the <strong>Bendigo Bright credit card</strong> and our other cards and see which one suits your everyday spending. Apply in the app in a few minutes.",
+      cta: "Compare cards", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000&q=80&auto=format&fit=crop" },
+    BB_SAVER: { eyebrow: "Picked for you", heading: "Give your savings a boost",
+      body: "Move some of today's balance into a <strong>Bendigo Reward Saver</strong> and earn more when you grow it each month.",
+      cta: "Open a savings account", img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1000&q=80&auto=format&fit=crop" },
+    BB_REPRICE: { eyebrow: "Your fixed rate ends soon", heading: "Let's look at your home loan options together",
+      body: "Your fixed term is ending. A Bendigo Bank home loan specialist can <strong>review your options before it rolls to variable</strong> — book a time that suits you.",
+      cta: "Book a review", img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1000&q=80&auto=format&fit=crop" },
+    BB_HARDSHIP_HELP: { eyebrow: "We're here to help", heading: "Your support arrangement, and what happens next",
+      body: "Your arrangement is in place. See <strong>your next steps</strong>, check in with our support team, or find free financial counselling.",
+      cta: "See my next steps", img: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1000&q=80&auto=format&fit=crop" }
   };
 
-
-  // In-app copy: the treatment body is written for email, far too long for a tile. Same offer, tile-length words.
-  // Keyed by the OP_ offer code; anything else is cut to its first sentence.
-  const SHORT_COPY = {
-    OP_WELCOME:  { body: "Your plan, nbn, bill and offers, all up to date.", cta: "View services" },
-    OP_ENGAGE1:  { body: "A free 1-minute check, plus quick fixes for faster Wi-Fi.", cta: "Run speed check" },
-    OP_ENGAGE2:  { body: "We'll move your nbn and keep you on 5G while it switches.", cta: "Start my move" },
-    OP_RETURN1:  { body: "Up to $30/month off SIM plans for a year when you add a service.", cta: "See offer" },
-    OP_REFER1:   { body: "Refer a friend and you both get $50 off your bill.", cta: "Refer a friend" },
-    OP_UPGRADE1: { body: "On the $89 Phone Promo Plan, 36 months. Ends 17/2/27.", cta: "Shop now" },
-    OP_UPGRADE2: { body: "Biggest screen, longest battery. $89 Phone Promo Plan, 36 months.", cta: "Shop now" },
-    OP_SMALLPLAN1:{ body: "100GB for $40/month for 12 months. No lock-in contract.", cta: "Activate my plan" },
-    OP_XXMAS1:   { body: "Order by 20 Dec for delivery before Christmas.", cta: "Shop Watch" },
-    OP_XBUNDLE1: { body: "Watch, iPad and Home Internet on one bill.", cta: "See bundle" },
-    OP_XIPAD1:   { body: "Add an iPad to your plan, from $25/month.", cta: "Shop iPad" },
-    OP_XHOME1:   { body: "Fast home internet over 5G, set up in minutes.", cta: "Check address" }
+  // Per-persona local offer shown when the live serve has not resolved yet
+  // (fresh identity, item graph mid-refresh). Keyed by Contact Id -> offer code.
+  const FALLBACK_CODE = {
+    "003Kh00001uijWCIAY": "BB_REPRICE",       // Hannah — fixed-rate roll-off
+    "003Kh00001uijWDIAY": "BB_ONBOARD1",      // Daniel — new customer onboarding
+    "003Kh00001uijWFIAY": "BB_HARDSHIP_HELP"  // Anita — hardship: support only
   };
-  function offerCodeOf(item) {
-    const m = /\bOP_[A-Z0-9]+/.exec((pick(item, "Name__c", "name") || "") + " " +
-                                   (pick(item, "OfferId__c", "OfferTreatmentCode__c", "Id__c") || ""));
-    return m ? m[0] : null;
+  const FALLBACK_OFFER = {};
+  Object.keys(FALLBACK_CODE).forEach(id => {
+    const c = OFFER_CREATIVE[FALLBACK_CODE[id]];
+    if (c) FALLBACK_OFFER[id] = Object.assign({ url: "#", code: FALLBACK_CODE[id] }, c);
+  });
+
+  // Accept a live SP decision only when it serves a Bendigo Bank offer, so a stale
+  // serve from a previous demo vertical (Bendigo Bank, NRMA, telco, insurer) is ignored and
+  // the local offer shows instead. Offer Ids churn on every rebuild, so we key
+  // on the BB_ offer code or the Bendigo Bank brand token in the hydrated treatment.
+  const BENDIGO_OFFER_IDS = new Set([]);   // optional exact 15-char Id guard
+  const OTHER_BRANDS = /\b(westpac|nrma|my nrma|suncorp|medibank|bupa|optus|telco|ampol|chargefox)\b/i;
+  function codeOf(item) {
+    const txt = [pick(item, "OfferTreatmentCode__c"), pick(item, "OfferCode__c", "offerCode"),
+                 pick(item, "Id__c"), pick(item, "TreatmentOutput__c", "treatmentOutput")].join(" ");
+    const m = /\bBB_[A-Z0-9_]+/.exec(txt);
+    return m ? m[0].replace(/_(EMAIL|SMS|PUSH|WEB)$/, "") : null;
   }
-  function tileCopy(item, body, cta) {
-    const s = SHORT_COPY[offerCodeOf(item)];
-    if (s) return { body: s.body, cta: s.cta || cta };
-    const plain = String(body).replace(/<[^>]+>/g, "");
-    const first = (plain.match(/^[^.!?]+[.!?]/) || [plain])[0].trim();
-    return { body: first.length > 120 ? first.slice(0, 117).trim() + "..." : first, cta: cta };
-  }
-
-  // Accept a live SP decision only when it serves a known Optus offer, so a stale
-  // serve from another demo is ignored and the local offer shows instead. Keys on
-  // the OP_ offer code in the treatment name, else the Optus brand token in the
-  // treatment text. A2A offers (OFFOPTUS*) never serve here.
-  const OTHER_BRANDS = /\b(medibank|westpac|nrma|my nrma|suncorp|aa insurance|aainsurance|bupa|ampol|chargefox)\b/i;
-  function isOptusItem(item) {
-    if (/\bOP_[A-Z0-9]+/.test(pick(item, "Name__c", "name") || "")) return true;
-    const txt = ((pick(item, "TreatmentOutput__c", "treatmentOutput") || "") + " " +
-                 (pick(item, "OfferHeading__c", "offerHeading") || "") + " " +
-                 (pick(item, "OfferBody__c", "offerBody") || ""))
-                .replace(/https?:\/\/[^\s"'<>)]+/g, " ");
-    if (OTHER_BRANDS.test(txt)) return false;
-    if (/optus/i.test(txt)) return true;
-    return false;
+  function isBendigoItem(item) {
+    const oid = pick(item, "OfferId__c", "offerId");
+    if (oid && BENDIGO_OFFER_IDS.has(String(oid).substring(0, 15))) return true;
+    const txt = (pick(item, "TreatmentOutput__c", "treatmentOutput") || "") + " " +
+                (pick(item, "OfferHeading__c", "offerHeading") || "") + " " +
+                (pick(item, "OfferBody__c", "offerBody") || "");
+    if (OTHER_BRANDS.test(txt)) return false;           // leftover NRMA / telco / insurer serve
+    return !!codeOf(item) || /bendigo/i.test(txt);
   }
 
   const CAT_LABEL = {
-    CAT_PHONES: "Phones", CAT_SIM: "SIM Plans", CAT_HOME: "Home Internet",
-    CAT_WATCH: "Watches", CAT_TABLET: "Tablets"
+    CAT_SAVINGS: "Savings", CAT_CARDS: "Credit cards", CAT_HOMELOANS: "Home loans",
+    CAT_INSURANCE: "Insurance", CAT_HELP: "Support"
   };
 
   let state = { individualId: "", lastCategory: null, lastDecision: null };
@@ -214,16 +217,17 @@
     const body    = pick(item, "OfferBody__c", "offerBody", "body") || "";
     const cta     = pick(item, "CallToActionText__c", "callToActionText", "cta") || "Learn more";
     const url     = pick(item, "CallToActionUrl__c", "callToActionUrl") || "#";
+    const liveCode = codeOf(item);
     const img     = pick(item, "ImageUrl__c", "imageUrl")
-                    || imageFromTreatment(pick(item, "TreatmentOutput__c", "treatmentOutput"));
-    const code    = pick(item, "OfferId__c", "OfferTreatmentCode__c", "Id__c") || "—";
+                    || imageFromTreatment(pick(item, "TreatmentOutput__c", "treatmentOutput"))
+                    || (liveCode && OFFER_CREATIVE[liveCode] && OFFER_CREATIVE[liveCode].img);
+    const code    = liveCode || pick(item, "OfferId__c", "OfferTreatmentCode__c", "Id__c") || "—";
 
-    const short = tileCopy(item, body, cta);
-    setEyebrow("For you"); // personalised again (generic reset)
+    setEyebrow("Recommended for you"); // personalised again (generic reset)
     document.getElementById("offer-heading").textContent = heading;
-    document.getElementById("offer-body").textContent = short.body;
+    document.getElementById("offer-body").innerHTML = body; // body carries <strong>/entities
     const ctaEl = document.getElementById("offer-cta");
-    ctaEl.textContent = short.cta;
+    ctaEl.textContent = cta;
     ctaEl.setAttribute("href", url);
     document.getElementById("offer-code").textContent = code;
     document.getElementById("offer-source").textContent = source;
@@ -245,19 +249,33 @@
       JSON.stringify(state.lastDecision, null, 2);
   }
 
-  // Populate the logged-in "Optus" member summary from the selected persona.
+  // Populate the logged-in Bendigo Bank customer summary from the selected persona.
   // Demo dressing only — this is NOT SP/decision data; it just makes the offer
   // land inside a believable account context. Hidden when anonymous.
   function renderAccount(persona) {
     const panel = document.getElementById("account-summary");
     if (!panel) return;
     const a = persona && persona.account;
-    if (!a) { panel.hidden = true; return; }
+    if (!a) { panel.hidden = true; const act = document.getElementById("acct-activity"); if (act) act.hidden = true; return; }
 
     document.getElementById("acct-avatar").textContent = (persona.name || "s").trim()[0];
     document.getElementById("acct-name").textContent = (persona.name || "").split(" ")[0];
     document.getElementById("acct-since").textContent = a.since || "Welcome back";
-    document.getElementById("acct-tier").textContent = a.tier || "Optus customer";
+    document.getElementById("acct-tier").textContent = a.tier || "Bendigo Bank customer";
+
+    // Signature stats row (points / standing / renewal) — mirrors the canonical
+    // story. Demo dressing; hidden if a persona defines no stats.
+    const statsEl = document.getElementById("acct-stats");
+    if (statsEl) {
+      statsEl.innerHTML = "";
+      (a.stats || []).forEach(s => {
+        const el = document.createElement("div");
+        el.className = "stat";
+        el.innerHTML = `<span class="sv">${s.value}</span><span class="sl">${s.label}</span>`;
+        statsEl.appendChild(el);
+      });
+      statsEl.style.display = (a.stats && a.stats.length) ? "" : "none";
+    }
 
     // Render one card per care item. An item due soon ("due" / "overdue" /
     // "review" or within 7 days) is flagged so the care-continuity beat lands
@@ -280,13 +298,27 @@
       grid.appendChild(el);
     });
 
+    // Recent activity list (demo dressing).
+    const act = document.getElementById("acct-activity");
+    const rows = document.getElementById("activity-rows");
+    if (act && rows) {
+      rows.innerHTML = "";
+      (a.activity || []).forEach(r => {
+        const el = document.createElement("div");
+        el.className = "arow";
+        el.innerHTML = `<div><b>${r.what}</b><span class="awhen">${r.when}</span></div><span class="aamt${/^\+/.test(r.amt) ? " in" : ""}">${r.amt}</span>`;
+        rows.appendChild(el);
+      });
+      act.hidden = !(a.activity && a.activity.length);
+    }
+
     panel.hidden = false;
   }
 
   function renderEmpty(source) {
-    document.getElementById("offer-heading").textContent = "Loading your offer…";
+    document.getElementById("offer-heading").textContent = "Loading your next step…";
     document.getElementById("offer-body").textContent =
-      "Fetching the offer Decisioning has decided for your account.";
+      "Fetching the next step decided for your account.";
     const ctaEl = document.getElementById("offer-cta");
     ctaEl.textContent = "—"; ctaEl.setAttribute("href", "#");
     document.getElementById("offer-code").textContent = "—";
@@ -320,7 +352,7 @@
     document.getElementById("offer-body").innerHTML = f.body;
     const ctaEl = document.getElementById("offer-cta");
     ctaEl.textContent = f.cta; ctaEl.setAttribute("href", f.url);
-    document.getElementById("offer-code").textContent = "home";
+    document.getElementById("offer-code").textContent = f.code || "home";
     document.getElementById("offer-source").textContent = source || "home offer · awaiting live decision";
 
     const art = document.getElementById("offer-art");
@@ -337,9 +369,9 @@
     return true;
   }
 
-  // Render the generic, un-personalised Optus hero for an anonymous visitor.
+  // Render the generic, un-personalised Bendigo Bank hero for an anonymous visitor.
   // Paints the native hero fields directly (synthetic content, not an SP call),
-  // hides the Optus account chrome, and restores the native hero if a
+  // hides the member account chrome, and restores the native hero if a
   // drop-in treatment card was previously injected (persona -> anonymous).
   function renderGeneric() {
     renderAccount(null); // no account chrome when anonymous
@@ -431,7 +463,7 @@
     if (!id) return renderGeneric(); // anonymous visitor -> un-personalised brand hero
 
     // Mock-up mode: skip SP entirely and render the local home offer. The
-    // logged-in page is a complete Optus visual with no Data Cloud dependency.
+    // logged-in page is a complete Bendigo Bank visual with no Data Cloud dependency.
     if ((cfg.HERO_SOURCE || "live") === "fallback") {
       if (renderFallback(id, "home offer · local mock-up")) return;
     }
@@ -459,10 +491,10 @@
       .then((r) => r.json())
       .then((resp) => {
         const item = firstItem(resp);
-        // In "auto" only accept a live decision that serves a known Optus offer;
+        // In "auto" only accept a live decision that serves a known Bendigo Bank offer;
         // otherwise fall through to the local home offer (ignores stale serves).
         const accept = item && (item.TreatmentOutput__c || item.OfferHeading__c || item.personalizationContentId)
-          && ((cfg.HERO_SOURCE || "live") !== "auto" || isOptusItem(item));
+          && ((cfg.HERO_SOURCE || "live") !== "auto" || isBendigoItem(item));
         if (accept) {
           const prevOffer = state.lastDecision && state.lastDecision.offerId;
           const newOffer  = pick(item, "OfferId__c", "OfferTreatmentCode__c", "Id__c");
@@ -510,7 +542,7 @@
     const sec = document.getElementById("foryou");
     if (!sec) return;
     sec.style.transition = "box-shadow .25s ease";
-    sec.style.boxShadow = "0 0 0 3px rgba(214,0,28,.9)";
+    sec.style.boxShadow = "0 0 0 3px rgba(222,49,59,.85)";
     setTimeout(() => { sec.style.boxShadow = "none"; }, 900);
   }
 
@@ -583,7 +615,7 @@
       state.individualId = sel.value;
       state.lastCategory = null;
       highlight(null);
-      renderAccount(PERSONAS.find(p => p.id === sel.value)); // log in / out of Optus
+      renderAccount(PERSONAS.find(p => p.id === sel.value)); // log in / out of the Bendigo Bank app
       setIdentity(state.individualId);
       requestDecision(); // fresh arrival = serve the DH decision for this person
       startPolling();    // watch for live re-decisions on this identity
@@ -641,9 +673,9 @@
   // Which identity the storefront opens on (the parity beat starts logged in).
   //   ?who=<first name | contact id>  -> that persona
   //   ?who=anon | anonymous           -> anonymous / generic (no login)
-  //   (no param)                      -> Sarah (homeowner) by default
+  //   (no param)                      -> Hannah (established customer) by default
   // On refresh the same identity is kept, so "fire decisions -> refresh" shows
-  // the newly-served offer against a stable logged-in customer.
+  // the newly-served offer against a stable logged-in member.
   function resolveOpeningPersona() {
     const who = (new URLSearchParams(location.search).get("who") || "").trim().toLowerCase();
     if (who === "anon" || who === "anonymous") return null;
@@ -669,8 +701,8 @@
       renderItem(MOCK_ITEM, "MOCK · local sample");
     } else {
       pill.textContent = "LIVE · Salesforce Personalization"; pill.className = "pill live";
-      // Open LOGGED IN (default: Sarah) so the parity beat starts in a real
-      // Optus customer account and the served offer updates on refresh as
+      // Open LOGGED IN (default: Hannah) so the parity beat starts in a real
+      // Bendigo Bank customer account and the served offer updates on refresh as
       // decisions fire. ?who=anon opens anonymous/generic instead.
       const opening = resolveOpeningPersona();
       if (opening) {

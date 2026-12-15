@@ -1,15 +1,19 @@
 /* ─────────────────────────────────────────────────────────────────────────
- * My Optus app (demo) — config. Mobile, home internet and devices.
+ * Bendigo Bank app — demo config (B2C lifecycle banking: onboarding, cards,
+ * savings, home-loan retention and hardship support, served into the app).
  *
  * This is the ONE file you edit to flip the app from local mock to live SP.
  * MOCK_MODE false loads the Data 360 Web SDK beacon and lets Salesforce
  * Personalization serve the DH decision into the "For you" hero.
+ *
+ * Other skins (westpac, optus, ...) are kept in skins/<name>/ — copy those four files back
+ * over the root ones to restore it.
  * ───────────────────────────────────────────────────────────────────────── */
 window.DEMO_CONFIG = {
   MOCK_MODE: false,
 
   // Shown in the header / footer. Pure cosmetics.
-  BRAND: "Optus",
+  BRAND: "Bendigo Bank",
 
   // Beacon from the 4b Website/App connector (harness shared across demos).
   BEACON_URL: "https://cdn.c360a.salesforce.com/beacon/c360a/5e39738b-7dd0-46b3-b82d-10a7983da2fd/scripts/c360a.min.js",
@@ -33,46 +37,45 @@ window.DEMO_CONFIG = {
 
   // Where the logged-in "For you" hero sources its offer:
   //   "fallback" -> ALWAYS render the local per-persona home offer (app.js
-  //                 FALLBACK_OFFER). Guaranteed-clean Optus mock-up, no
+  //                 FALLBACK_OFFER). Guaranteed-clean Bendigo Bank mock-up, no
   //                 Data Cloud dependency.
   //   "auto"     -> prefer the live SP decision, but only accept it when the
-  //                 served offer is a known Optus offer (brand token); else
-  //                 show the local one. Safe (never serves a ghost) AND live.
-  //   "live"     -> trust whatever SP serves, no Optus guard.
+  //                 served offer is a known Bendigo Bank offer (BB_ code / brand
+  //                 token); else show the local one. Safe AND live.
+  //   "live"     -> trust whatever SP serves, no Bendigo Bank guard.
   HERO_SOURCE: "auto",
 
   // How the "For you" slot renders the SP decision: "treatment" drops the
   // hydrated card in whole; "fields" paints the native hero from fields.
   RENDER_MODE: "fields",
 
-  // Catalogue = Optus shop categories. One fund, many covers —
-  // hospital, extras and combined plus ambulance and overseas. Browsing a cover
-  // sends a Product Browse engagement event (SP re-shapes in session).
+  // Catalogue = Bendigo Bank product lines. Browsing a line sends a Product Browse
+  // engagement event (SP re-shapes in session).
   CATALOG: {
-    phones: {
-      id: "PROD_PHONES", category: "CAT_PHONES", label: "Phones",
-      sub: "iPhone 18 Pro and more", price: "Offer",
-      img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=80&auto=format&fit=crop"
+    savings: {
+      id: "PROD_SAVINGS", category: "CAT_SAVINGS", label: "Easy Saver & Reward Saver",
+      sub: "Set a goal, watch it grow", price: "Open in minutes",
+      img: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=600&q=80&auto=format&fit=crop"
     },
-    sim: {
-      id: "PROD_SIM", category: "CAT_SIM", label: "SIM Plans",
-      sub: "Bring your own phone", price: "Offer",
-      img: "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=600&q=80&auto=format&fit=crop"
+    cards: {
+      id: "PROD_CARDS", category: "CAT_CARDS", label: "Credit cards",
+      sub: "Bendigo Bright and more", price: "Compare cards",
+      img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80&auto=format&fit=crop"
     },
-    home: {
-      id: "PROD_HOME", category: "CAT_HOME", label: "Home Internet",
-      sub: "nbn and 5G Home Internet", price: "Offer",
-      img: "https://images.unsplash.com/photo-1606904825846-647eb07f5be2?w=600&q=80&auto=format&fit=crop"
+    homeloans: {
+      id: "PROD_HOMELOANS", category: "CAT_HOMELOANS", label: "Home loans",
+      sub: "Fixed, variable or split", price: "Talk to a specialist",
+      img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80&auto=format&fit=crop"
     },
-    watch: {
-      id: "PROD_WATCH", category: "CAT_WATCH", label: "Watches",
-      sub: "Apple Watch Series 12", price: "New",
-      img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600&q=80&auto=format&fit=crop"
+    insurance: {
+      id: "PROD_INSURANCE", category: "CAT_INSURANCE", label: "Insurance",
+      sub: "Home, contents and car", price: "Get a quote",
+      img: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&q=80&auto=format&fit=crop"
     },
-    tablet: {
-      id: "PROD_TABLET", category: "CAT_TABLET", label: "Tablets",
-      sub: "iPad with its own data", price: "Offer",
-      img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&q=80&auto=format&fit=crop"
+    help: {
+      id: "PROD_HELP", category: "CAT_HELP", label: "Financial support",
+      sub: "Help when things get tough", price: "Talk to us",
+      img: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=80&auto=format&fit=crop"
     }
   }
 };
