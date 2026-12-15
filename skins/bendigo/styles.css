@@ -399,3 +399,56 @@ h3.section { font-size: 17px; font-weight: 800; letter-spacing: -.3px; margin: 0
   .stage { gap: 28px; }
   .dock { position: static; max-width: 408px; width: 100%; }
 }
+
+/* ── liquid glass pass (Bendigo) ─────────────────────────────────────── */
+/* backdrop: soft maroon / coral / plum light so the glass has something to refract */
+.phone-screen { background:
+  radial-gradient(420px 320px at 110% 14%, rgba(222,49,59,.18), transparent 65%),
+  radial-gradient(380px 300px at -20% 44%, rgba(135,14,64,.20), transparent 65%),
+  radial-gradient(360px 280px at 115% 80%, rgba(88,0,58,.16), transparent 65%),
+  linear-gradient(180deg, #f8eef2 0%, #f6f2f5 55%, #f3eef4 100%) !important; }
+
+/* header: frosted, sticky feel */
+.phone-screen header, .phone-screen .site-head, .phone-screen .topbar {
+  background: rgba(255,255,255,.62) !important; border-bottom: 1px solid rgba(255,255,255,.8) !important;
+  backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 6px 18px rgba(88,0,58,.06); }
+.phone-screen .icon-btn, .phone-screen .hamb { background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.85);
+  border-radius: 50%; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 3px 10px rgba(88,0,58,.08); }
+
+/* glass cards */
+.phone-screen .greeting, .phone-screen .stat, .phone-screen .pcell, .phone-screen .policy,
+.phone-screen section.foryou, .phone-screen .product, .phone-screen .vp, .phone-screen .dock-card, .phone-screen .arow {
+  background: rgba(255,255,255,.58) !important; border: 1px solid rgba(255,255,255,.8) !important;
+  backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: 0 10px 30px rgba(88,0,58,.09), inset 0 1px 0 rgba(255,255,255,.95) !important; }
+.phone-screen .greeting, .phone-screen section.foryou, .phone-screen .dock-card { border-radius: 22px !important; }
+.phone-screen .stat, .phone-screen .pcell, .phone-screen .policy, .phone-screen .product, .phone-screen .vp { border-radius: 18px !important; }
+.phone-screen section.foryou .art, .phone-screen section.foryou img { border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+
+/* the "Picked for you" eyebrow becomes a glossy coral chip */
+.phone-screen section.foryou .eyebrow {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 11px; border-radius: 999px !important;
+  font-size: 11px; font-weight: 800; letter-spacing: .6px;
+  background: linear-gradient(180deg, #e8545c 0%, #de313b 100%) !important; color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 2px 8px rgba(222,49,59,.30); }
+
+/* chips and pills: frosted */
+.phone-screen .chip, .phone-screen .tier-chip, .phone-screen .pill {
+  background: rgba(255,255,255,.6) !important; border: 1px solid rgba(255,255,255,.9) !important;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 8px rgba(88,0,58,.06); }
+
+/* buttons: glossy coral */
+.phone-screen a.cta, .phone-screen .cta {
+  background: linear-gradient(180deg, #ea5a62 0%, #de313b 60%, #c82c35 100%) !important; border: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 6px 16px rgba(222,49,59,.35) !important; }
+
+/* floating glass tab bar */
+.phone-screen .tabbar { bottom: 10px !important; margin: 0 12px; left: 0; right: 0; border: 1px solid rgba(255,255,255,.85) !important;
+  border-radius: 28px !important; background: rgba(255,255,255,.66) !important;
+  backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 12px 30px rgba(88,0,58,.16), inset 0 1px 0 rgba(255,255,255,.95) !important; padding: 6px !important; }
+.phone-screen .tabbar .tb { border-radius: 22px; }
+.phone-screen .tabbar .tb.on { background: rgba(135,14,64,.10); box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
