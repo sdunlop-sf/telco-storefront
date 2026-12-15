@@ -467,3 +467,18 @@ h3.section { font-size: 17px; font-weight: 800; letter-spacing: -.3px; margin: 0
   .policy-grid { gap: 8px; }
   .pcell { padding: 12px 11px 11px !important; }
 }
+
+/* ── fix: one glass card for the summary, plain greeting row, pills fit ── */
+.phone-screen .greeting { background: transparent !important; border: 0 !important; box-shadow: none !important;
+  backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0 !important; border-radius: 0 !important; }
+.phone-screen .account-summary { background: rgba(255,255,255,.42) !important; border: 1px solid rgba(255,255,255,.85) !important;
+  backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: 0 12px 32px rgba(88,0,58,.10), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  border-radius: 22px !important; padding: 14px 12px 14px !important; }
+.phone-screen .policy-foot { flex-wrap: wrap; gap: 6px; }
+.phone-screen .renew { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 480px) {
+  .phone-screen .renew { font-size: 8.5px; letter-spacing: .3px; padding: 4px 8px; }
+  .phone-screen .pval { font-size: 13px; }
+}
+.phone-screen section.foryou .eyebrow { width: auto !important; max-width: max-content; align-self: flex-start; }
