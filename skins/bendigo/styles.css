@@ -452,3 +452,18 @@ h3.section { font-size: 17px; font-weight: 800; letter-spacing: -.3px; margin: 0
   box-shadow: 0 12px 30px rgba(88,0,58,.16), inset 0 1px 0 rgba(255,255,255,.95) !important; padding: 6px !important; }
 .phone-screen .tabbar .tb { border-radius: 22px; }
 .phone-screen .tabbar .tb.on { background: rgba(135,14,64,.10); box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
+
+/* ── narrow phones: equal columns, no squished tiles ─────────────────── */
+.stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.policy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.stat .sv { white-space: nowrap; }
+.pcell, .stat { min-width: 0; }
+.pcell .pname, .pcell h3, .pcell h4, .pcell strong { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .stats-row { gap: 7px; }
+  .stat { padding: 11px 9px !important; }
+  .stat .sv { font-size: 15px; letter-spacing: -.5px; }
+  .stat .sl { font-size: 9.5px; }
+  .policy-grid { gap: 8px; }
+  .pcell { padding: 12px 11px 11px !important; }
+}
